@@ -395,7 +395,7 @@ footer .giant{will-change:transform}
 header.site.scrolled .nav{padding:6px 0}header.site.scrolled .nav .logo img{height:42px}
 /* WhatsApp button steps aside while a rating card is on screen */
 .wa-float{transition:transform .5s var(--ease),opacity .45s var(--ease)}
-/* honest labelled panel where SEVA has published no photo (MEP) */
+/* honest labelled panel where has published no photo (MEP) */
 .mep-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(255,255,255,.07) 54px 55px),linear-gradient(140deg,var(--navy),var(--abyss));color:#fff;text-align:center;padding:24px}
 .mep-panel b{font-family:Anton;font-weight:400;font-size:clamp(3.4rem,7vw,5.6rem);line-height:1;color:transparent;-webkit-text-stroke:2px #fff;letter-spacing:.06em}
 .mep-panel span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--glass)}
@@ -467,7 +467,7 @@ footer .foot-acc summary:after{content:none}
  footer .foot-acc ul,footer .foot-acc p{padding-top:14px}
 }
 
-/* ===== ROOTS review fixes: contact placement, welcome hero, larger team/safety photos, readable clients, full SEVA reveal ===== */
+/* ===== ROOTS review fixes: contact placement, welcome hero, larger team/safety photos, readable clients, full reveal ===== */
 /* contact + location now live in one clean strip at the top of the footer (top bar removed) */
 .contact-strip{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px 44px;padding:44px 0 34px;border-bottom:1px solid var(--line-n);position:relative}
 .contact-strip .cs-k{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e8cf9f;margin-bottom:10px}
@@ -478,7 +478,7 @@ footer .foot-acc summary:after{content:none}
 footer .cols{grid-template-columns:1.35fr .9fr 1.4fr;padding-top:44px}
 .hero.fp-page{min-height:calc(100svh - 82px)}
 .hero .inner{padding:clamp(44px,6.5vw,84px) 0 clamp(96px,10vw,132px)}
-/* hero: Welcome to SEVA, then the three words stagger in on arrival */
+/* hero: Welcome to , then the three words stagger in on arrival */
 .hero .welcome{display:flex;align-items:center;gap:16px;font-family:Anton,Archivo,sans-serif;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(1.05rem,2.6vw,1.6rem);color:#fff;margin:0 0 24px}
 .hero .welcome:before{content:"";width:46px;height:4px;background:var(--orange);flex:none;transform:skewX(-24deg)}
 .hero .welcome strong{font-weight:400;color:#e8cf9f}
@@ -503,7 +503,7 @@ footer .cols{grid-template-columns:1.35fr .9fr 1.4fr;padding-top:44px}
 .marq .cl .cl-name{font-weight:800;color:var(--navy);font-size:.95rem;line-height:1.2;text-align:center}
 .logo-grid img{height:104px}
 .logo-grid figcaption{color:var(--navy);font-weight:800;font-size:.98rem}
-/* start-a-project SEVA: whole word inside the section, reveal completes quickly */
+/* start-a-project : whole word inside the section, reveal completes quickly */
 .cta-giant{right:max(24px,calc((100% - 1280px)/2));top:64%;font-size:clamp(6rem,15vw,13rem);-webkit-text-stroke:2px rgba(255,255,255,.4);opacity:.9}
 @media(max-width:1080px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
@@ -523,10 +523,9 @@ footer .cols{grid-template-columns:1.35fr .9fr 1.4fr;padding-top:44px}
  .hero h1 .ln{opacity:1!important;transform:none!important}
 }
 
-/* ===== Brasfield & Gorrie-inspired layer: split-door logo intro + restrained consistent scroll motion (SEVA own implementation) ===== */
+/* ===== Brasfield & Gorrie-inspired layer: split-door logo intro + restrained consistent scroll motion (own implementation) ===== */
 :root{--ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.22,1,.36,1)}
 html.intro-lock{overflow:hidden}
-#sevaIntro.intro-skip-now{opacity:0;transition:opacity .32s var(--ease);pointer-events:none}
 /* hero entrance waits for the doors, then Welcome / Reliable / Durable / Compliant play */
 html.am-intro:not(.intro-reveal) .hero .rise,html.am-intro:not(.intro-reveal) .hero h1 .ln>span{animation-play-state:paused}
 /* --- header: transparent over the home hero, solid sticky once scrolling --- */
@@ -556,11 +555,11 @@ body[data-view="home"] .hero .inner{padding-top:clamp(118px,14vw,168px)}
 .eyebrow .letters{display:inline-block;white-space:nowrap}
 .eyebrow .eltr{display:inline-block;opacity:.2;transform:translateY(9px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .eyebrow.letters-in .eltr{opacity:1;transform:none}
-/* --- geometric image masks from SEVA geometry (arch / arc), used sparingly --- */
+/* --- geometric image masks from geometry (arch / arc), used sparingly --- */
 .geo-arch{border-radius:999px 999px 8px 8px;overflow:hidden}
 .geo-arc{border-radius:50% 50% 0 0/13% 13% 0 0;overflow:hidden}
 @media(max-width:860px){.geo-arc{border-radius:50% 50% 0 0/7% 7% 0 0}}
-/* --- footer: oversized cropped SEVA watermark, links stagger once --- */
+/* --- footer: oversized cropped watermark, links stagger once --- */
 footer .giant{font-size:clamp(8rem,23vw,21rem);line-height:.72;margin:26px 0 -.32em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1)}
 footer.links-in .cols li{animation:footLink .65s var(--ease) both}
 footer.links-in .cols li:nth-child(2){animation-delay:.05s}footer.links-in .cols li:nth-child(3){animation-delay:.1s}
@@ -589,7 +588,7 @@ section.white-head .btn-n:hover{background:#8a5f30;color:#fff}
 .hero h1 .ln:nth-child(3)>span{animation-delay:.31s}
 .hero .rise.d1{animation-delay:.5s}.hero .rise.d2{animation-delay:.64s}
 
-/* ===== smooth intro (longer, transform/opacity only) + transparent SEVA logo, no white box anywhere ===== */
+/* ===== smooth intro (longer, transform/opacity only) + transparent logo, no white box anywhere ===== */
 html{scrollbar-gutter:stable}
 header.site{backdrop-filter:none}
 body[data-view="home"] header.site.scrolled{background:rgba(251,249,244,.98);backdrop-filter:none}
@@ -601,7 +600,6 @@ body[data-view="home"] header.site:not(.scrolled) .logo{background:transparent;b
 body[data-view="home"] header.site:not(.scrolled) .logo img,footer .flogo img{filter:drop-shadow(1px 0 0 rgba(255,255,255,.92)) drop-shadow(-1px 0 0 rgba(255,255,255,.92)) drop-shadow(0 1px 0 rgba(255,255,255,.92)) drop-shadow(0 -1px 0 rgba(255,255,255,.92)) drop-shadow(0 0 7px rgba(255,255,255,.32))}
 body[data-view="home"] header.site:not(.scrolled) .logo img{height:46px}
 footer .flogo img{height:58px}
-#sevaIntro.intro-skip-now{transition:opacity .45s var(--ease)}
 /* hero entrance: longer settle, starts while the doors are parting so there is no hard cut */
 .hero h1 .ln>span{animation-duration:1.35s;animation-timing-function:var(--ease)}
 .hero h1 .ln:nth-child(1)>span{animation-delay:.06s}
@@ -692,7 +690,7 @@ footer .flogo img{height:88px;width:auto}
 }
 
 /* ===== white header bar + blue nav + white footer bar (ROOTS review) =====
-   The SEVA artwork is navy/orange on transparent, so it belongs on white —
+   The artwork is navy/orange on transparent, so it belongs on white —
    not glowing on navy. One clean white bar runs from the logo, through the
    blue navigation, to Get a Quote; a matching white bar closes the footer.
    Header height is constant in every state: no shift while scrolling. */
@@ -705,7 +703,7 @@ header.site.scrolled{box-shadow:0 12px 32px rgba(58,32,16,.16)}
 .nav .logo img,header.site.scrolled .nav .logo img,
 body[data-view="home"] header.site:not(.scrolled) .logo img,
 body[data-view="home"] header.site.scrolled .nav .logo img{height:66px;width:auto;filter:none;transition:none}
-/* navigation buttons: SEVA blue on white, clear hover / current states */
+/* navigation buttons: blue on white, clear hover / current states */
 nav.main a,body[data-view="home"] header.site:not(.scrolled) nav.main a{
  color:var(--navy);text-shadow:none;font-weight:700}
 nav.main a:hover,body[data-view="home"] header.site:not(.scrolled) nav.main a:hover{
@@ -776,7 +774,7 @@ footer .flogo img{height:72px;width:auto;filter:none}
 }
 @media(max-width:640px){footer ul.svc{columns:1}}
 
-/* ===== Start a Project: SEVA letters glide in from the right on scroll =====
+/* ===== Start a Project: letters glide in from the right on scroll =====
    Letters are visible by default (no-JS / reduced-motion / print stay static);
    JS arms the hidden start state only when it can also reveal them.
    Final position sits fully inside the section, clear of the progress dots. */
@@ -1131,7 +1129,7 @@ section.expertly-sec .ccard{color:var(--ink)}
    shaded side/bottom edges, a 2px "thickness" line under the card and
    two soft drop shadows, so the glass sits above the section instead
    of flat on it. Hover/focus lifts the card with a slight tilt and
-   highlights it in SEVA orange (border, ring and warm glow); tap and
+   highlights it in orange (border, ring and warm glow); tap and
    the expanded review state get the same orange treatment on phones.
    Lift/tilt use the individual translate/rotate properties (no scale:
    text never changes size), not
@@ -1222,7 +1220,7 @@ section.expertly-sec .ccard{color:var(--ink)}
   translate:none;rotate:none;scale:none;box-shadow:none;border-color:#e3d5c0}
 }
 
-/* ===== facade grid signature: SEVA's own mullion identity =====
+/* ===== facade grid signature: the site’s own mullion identity =====
    Thin glass-facade mullions (verticals) and transoms (horizontals) run
    through every section, aligned to the 1280px content column in eight
    facade bays, so the grid lines up from section to section like one
@@ -1257,7 +1255,7 @@ footer:before,.cta-band:before,.safety-strip:after{
 section.block>.wrap,.paths>.wrap,.phero>.wrap,.band>.wrap,footer>.wrap,
 .cta-band>.wrap,.safety-strip>.wrap{position:relative;z-index:1}
 .foot-bar{position:relative;z-index:1}
-/* building-bars motif: five ascending orange bars, echoing the SEVA logo.
+/* building-bars motif: five ascending orange bars, echoing the logo.
    One cluster in each section's top margin, aligned to the grid column;
    safety bars rise across the seam from the section above. */
 section.block:after,.paths:after,.band:after,.cta-band:after,footer:after,
@@ -1924,7 +1922,7 @@ html[dir="rtl"] select{background-position:left 14px center}
  .nav{gap:10px}
 }
 /* ===== Arabic RTL repair: Start a Project + whole-page audit =====
-   Cause of the AVES screenshot: each SEVA letter is its own inline-block,
+   Cause of the AVES screenshot: each letter is its own inline-block,
    so in an RTL paragraph the four boxes were laid out right-to-left.
    The word is Latin brand artwork: it stays LTR-isolated in both
    languages, while its position and glide mirror for Arabic. */
@@ -1938,7 +1936,7 @@ html[dir="rtl"] .lede,html[dir="rtl"] .head p{overflow-wrap:break-word}
 html[dir="rtl"] .cta-giant,html[dir="rtl"] footer .giant,html[dir="rtl"] .logo,html[dir="rtl"] .flogo,html[dir="rtl"] .lang-toggle,html[dir="rtl"] .eyebrow .no,html[dir="rtl"] .card .ph .coord,html[dir="rtl"] .stars,html[dir="rtl"] .rh-stat b,html[dir="rtl"] .rp-score{
  direction:ltr;unicode-bidi:isolate}
 /* Start a Project, Arabic: heading inset from the right edge, content
-   clear of the left progress dots, SEVA clear of the dots too, and no
+   clear of the left progress dots, clear of the dots too, and no
    full-screen orange void under the button */
 html[dir="rtl"] .cta-band.fp-fill{min-height:min(680px,calc(100svh - 82px))}
 html[dir="rtl"] .cta-band .wrap{
@@ -2087,7 +2085,7 @@ html[dir="rtl"] .home-about-copy .pull{padding-left:0;padding-right:24px}
 
 /* ===== phone fix: choppy intro + slow What We Do images (ROOTS) =====
    Laptop design untouched; everything below is max-width:860px only.
-   Intro animation restored exactly from seva_website_v2-fast_and_smooth.zip
+   Intro animation restored exactly from the approved intro build
    (ROOTS: "go back to this intro animation") — full gradient bars, springy
    rise/wave/echo, double shine sweep, glow and glowing seam on phone and
    laptop, original door timing; only the behind-the-doors will-change
@@ -2176,7 +2174,7 @@ html[dir="rtl"] .home-about-copy .pull{padding-left:0;padding-right:24px}
 
 /* ===== refresh/first-load guards kept around the restored intro =====
    Intro look, door timing and opening into the site are the
-   seva_website_v2-fast_and_smooth.zip version exactly (see controller
+   the approved intro build version exactly (see controller
    timeouts). What remains here does not change that opening: hero text
    waits briefly for its font so a refresh never swaps mid-rise, first
    load has no view slide, skip link, and the slimmer phone dot rail /
@@ -2794,7 +2792,7 @@ header.site nav.main a:not(.quote-m)[aria-current]:after{transform:scaleX(1)}
    on a laptop). Expertise is now text beside a much smaller photo;
    Excellence keeps its two glass cards, tightened, over a short wide
    photo banner. Padding, headings and copy all step down. The orange
-   SEVA - Doha tag card is removed, so the About collage is just its
+   - Doha tag card is removed, so the About collage is just its
    two photos in wider, shorter crops at a smaller width. Glass cards
    keep their orange hover; photos get the same orange edge/glow. */
 section.expertise-sec,section.expertly-sec{padding:clamp(44px,5.5vw,68px) 0}
@@ -2881,7 +2879,7 @@ form.quote:before,.card .bd:before{content:none}
    Dark glass pills with icon + name, orange edge/glow on hover and
    tap, same system as the glass cards. Lift only: text size, weight
    and spacing never change. Links are placeholders (href="#") until
-   ROOTS provides SEVA's real profile URLs; data-social names each
+   ROOTS provides the site’s real profile URLs; data-social names each
    one so they are easy to find and replace. */
 .social-row{display:flex;flex-wrap:wrap;gap:12px}
 .social-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;
@@ -3284,7 +3282,6 @@ form.quote:hover,form.quote:focus-within{
 /* hero rises through the parting doors, longer settle */
 .hero h1 .ln>span{animation-duration:1.2s;animation-timing-function:var(--glide)}
 .hero .rise{animation-duration:1.05s;animation-timing-function:var(--glide)}
-#sevaIntro.intro-skip-now{transition:opacity .55s var(--glide)}
 /* scroll reveals + heading masks: longer, calmer settle */
 .reveal.pre.in{transition:opacity 1.15s var(--glide) var(--d,0s),
  transform 1.15s var(--glide) var(--d,0s)}
@@ -3520,7 +3517,7 @@ html[dir="rtl"] .to-top{left:auto;right:18px}
    became the full-size header shadow, leaving width/height/background/
    rotate behind as a small orange diamond at the header's top-left
    corner. Reset those four properties so only the shadow remains.
-   The SEVA logo itself is untouched. --- */
+   The logo itself is untouched. --- */
 header.site:after{width:auto;height:auto;background:none;transform:none}
 
 /* --- 2. button to progress (smoothed): the quote submit button fills
@@ -3927,7 +3924,7 @@ section.white-head .btn-n:hover{background:var(--orange-d);color:#fff}
  .marq .cl{width:224px}
 }
 
-/* fix pass: brass primary buttons everywhere (SEVA shape/motion kept),
+/* fix pass: brass primary buttons everywhere (shape/motion kept),
    replay pill clear of the LinkedIn float, CTA giant fits MUHUTA */
 .hero .cta .btn-o{background-color:#b08d57;color:#241207}
 .hero .cta .btn-o:hover,.hero .cta .btn-o:focus-visible{background-color:#9a7748;color:#fff}
@@ -3949,7 +3946,7 @@ section.white-head .btn-n:hover{background:var(--orange-d);color:#fff}
    stretched or oversized); the About collages carry a designed
    placeholder for a different photograph to be added later; the
    "Welcome to Augustine" line and its bars motif are removed from
-   the hero entirely. SEVA structure, cut-corner buttons and motion
+   the hero entirely. structure, cut-corner buttons and motion
    are unchanged. */
 .hero .welcome{display:none!important}
 .hero .bg:after{background:linear-gradient(94deg,rgba(29,15,5,.96) 0%,rgba(58,32,16,.90) 46%,rgba(58,32,16,.58) 78%,rgba(29,15,5,.46)),linear-gradient(0deg,rgba(29,15,5,.90),transparent 44%)}
@@ -4012,7 +4009,7 @@ section.white-head .btn-n:hover{background:var(--orange-d);color:#fff}
 #view-contact .social-link{background:linear-gradient(145deg,#452a16,#2a170a);
  border-color:rgba(138,95,48,.55)}
 .social-note{margin:16px 0 0;text-align:center;color:#cbb99e;font-size:.92rem}
-/* floating WhatsApp contact in the SEVA floating position */
+/* floating WhatsApp contact in the floating position */
 .wa-float{gap:10px;background:#0b7a3e}
 .wa-float:hover{background:#0e9f4e}
 .wa-float svg{width:22px;height:22px;flex:none}
@@ -4054,7 +4051,7 @@ section.white-head .btn-n:hover{background:var(--orange-d);color:#fff}
 
 /* ===== Blue and brown colour system + professional-site structure =====
    Brown and brass carry the identity; Egyptian/stone blue is the
-   working accent. Buttons keep the SEVA cut-corner shape and motion
+   working accent. Buttons keep the cut-corner shape and motion
    and swap brown/brass <-> blue on hover, focus and tap. Card edges
    and glows alternate blue and brown. Green remains only the tiny
    accent (name dot, WhatsApp contact). No orange anywhere. */
@@ -4296,7 +4293,7 @@ section.block{padding:clamp(76px,9vw,128px) 0}
 /* ================================================================
    ROOTS review pass: hero face bigger/higher, elegant expertise
    blocks + grouped topics, project-card light-up, compact
-   experience band, actual certificates + lightbox, SEVA cursor
+   experience band, actual certificates + lightbox, cursor
    tracker restored, glow/spacing consistency. Locked intro,
    pill buttons, blue/brown, no grid lines, no counts.
    ================================================================ */
@@ -4522,7 +4519,7 @@ html.cert-open .wa-float,html.cert-open .replay,html.cert-open .to-top,html.cert
  .cert-lb-close{width:48px;height:48px;right:12px}
 }
 
-/* ---- SEVA cursor tracker, blue/brown ---- */
+/* ---- cursor tracker, blue/brown ---- */
 #amCursor{width:0;height:0;opacity:0;visibility:hidden;transition:none;contain:layout style}
 html.cur-live #amCursor{opacity:1;visibility:visible;transition:none}
 .cur-ring,.cur-dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);will-change:auto}
@@ -5319,3 +5316,738 @@ form.quote .q-submit.is-working .q-fill{animation-duration:.9s}
 .nav .btn[aria-current="page"]{background:#103d5d;color:#fff;
  box-shadow:inset 0 0 0 2px #b08d57}
 .ins-phero p.lede{max-width:700px}
+
+/* ===== contact section + social circles, stable (ROOTS, 2026-12-28) =====
+   The expanding pill is retired: it animated width (52px circle to a
+   ~140px pill), so on narrower laptops it grew over its neighbours
+   with negative margins and clipped against the card, and on wider
+   screens it shoved the row sideways. The card tilt on hover made
+   it feel buggier still. Now each social link is a fixed slot: a
+   logo circle with its name always visible underneath. Hover,
+   focus and tap change only transform, border, colour and shadow
+   on the circle inside its slot. No width, margin or layout ever
+   changes, so nothing clips, jumps or overlaps at any width, and
+   phone taps go straight to the link. Facebook is back in Connect
+   with me, alongside LinkedIn, Instagram, WhatsApp and Email.
+   Layout: two equal main cards (LinkedIn profile, Connect with me)
+   over three equal info cards (Location, Areas of Focus,
+   Languages) on a 6-column grid, so no row ends in an empty slot.
+   Locked intro, poster heroes, colours and type are untouched. */
+
+/* --- balanced contact grid --- */
+#view-contact .contact-cards{display:grid;grid-template-columns:repeat(6,1fr);
+ gap:20px;perspective:none;align-items:stretch}
+#view-contact .contact-main{grid-column:span 3}
+#view-contact .contact-info{grid-column:span 2}
+#view-contact .ccard{display:flex;flex-direction:column;padding:30px 32px}
+#view-contact .contact-main{min-height:280px}
+#view-contact .ccard p{margin-bottom:0}
+#view-contact .contact-profile-link{margin-top:auto;padding:22px 0 2px;
+ overflow-wrap:anywhere}
+#view-contact .ccard .social-row{margin-top:auto;padding-top:24px}
+/* the section holds still: no card lift, tilt or inner-text drift,
+   so the buttons under the cursor never move */
+#view-contact .ccard:hover,#view-contact .ccard:active{
+ translate:none;rotate:none}
+#view-contact .ccard:hover h3,#view-contact .ccard:hover p{transform:none}
+
+/* --- stable social circles with always-visible names --- */
+.social-row{display:flex;flex-wrap:wrap;align-items:flex-start;
+ gap:6px;min-height:0}
+#view-contact .social-row{flex-wrap:nowrap}
+.foot-social .social-row{justify-content:center;gap:8px}
+.social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+ display:flex;flex-direction:column;align-items:center;gap:9px;
+ flex:1 1 0!important;min-width:0;width:auto;max-width:none;
+ height:auto;min-height:0;margin:0;padding:4px 2px 2px;
+ background:none;border:0;border-radius:18px;box-shadow:none;
+ color:#f3ead9!important;text-decoration:none!important;
+ text-align:center;translate:none;transform:none;
+ transition:color .35s var(--glide)}
+.foot-social a.social-link{flex:0 1 96px!important}
+.social-link:after{content:none}
+.social-link svg{position:static;flex:none;width:58px;height:58px;
+ padding:16px;box-sizing:border-box;border-radius:50%;
+ background:linear-gradient(145deg,#4a2d17,#2a170a);
+ border:1.5px solid rgba(201,167,106,.55);color:#e8cf9f;opacity:1;
+ transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),
+  0 10px 22px rgba(29,15,5,.30);
+ transition:transform .4s var(--glide),border-color .35s var(--glide),
+  color .35s var(--glide),background-color .35s var(--glide)}
+.social-name{position:static;display:block;white-space:nowrap;
+ pointer-events:none;opacity:1;transform:none;
+ font-size:.84rem;font-weight:700;line-height:1.2;letter-spacing:.01em;
+ color:inherit;transition:color .35s var(--glide)}
+/* hover/focus/open: circle lifts inside its slot, size never changes */
+.social-link:hover,.social-link:focus-visible,.social-link.is-open,
+.social-link:last-child:hover,.social-link:last-child:focus-visible,
+.social-link:last-child.is-open{
+ width:auto;min-width:0;margin:0;translate:none;transform:none;
+ color:#fff!important;box-shadow:none}
+.social-link:hover svg,.social-link:focus-visible svg,
+.social-link.is-open svg{opacity:1;
+ transform:translateY(-3px);
+ border-color:rgba(143,185,226,.95);color:#fff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
+  0 0 0 1px rgba(47,110,163,.55),0 16px 30px rgba(16,61,93,.42)}
+.social-link:hover .social-name,.social-link:focus-visible .social-name,
+.social-link.is-open .social-name{opacity:1;transform:none}
+.social-link:focus-visible{outline:3px solid #d9b878;outline-offset:2px}
+.social-link:active{translate:none;transform:none}
+.social-link:active svg{transform:translateY(-1px) scale(.97);
+ border-color:rgba(143,185,226,.95)}
+
+@media(max-width:860px){
+ /* one calm column; the five circles settle 3 over 2, centred,
+    names readable, tap goes straight to the link */
+ #view-contact .contact-cards{grid-template-columns:1fr;gap:16px}
+ #view-contact .contact-main,#view-contact .contact-info{grid-column:auto}
+ #view-contact .ccard{padding:24px 22px}
+ #view-contact .contact-main{min-height:0}
+ #view-contact .ccard .social-row{flex-wrap:wrap;justify-content:center;
+  gap:14px 6px;padding-top:22px}
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  flex:1 1 29%!important;max-width:98px;padding:4px 2px 2px}
+ .social-link svg{width:54px;height:54px;padding:15px}
+ .social-name{font-size:.82rem}
+ .foot-social .social-row{gap:14px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .social-link,.social-link svg,.social-name{transition:none}
+ .social-link:hover svg,.social-link:focus-visible svg,
+ .social-link:active svg{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+ .social-link svg{background:#452a16}
+}
+@media print{
+ .social-link svg{background:#fff;border-color:#c9bba3;color:var(--navy);
+  box-shadow:none}
+ .social-name{color:var(--navy)}
+}
+
+/* credential strip: "Work at Height" in full (ROOTS, 2026-12-28).
+   The longer heading steps down one size and stays on one line, so
+   it aligns with NEBOSH IGC, IOSH, PTW, Fire and First Aid on
+   laptop and phone; supporting text is simply "Safety Training". */
+.proof-in b{white-space:nowrap}
+.proof-in>div:last-child b{font-size:clamp(1.12rem,1.55vw,1.42rem);
+ line-height:1.32}
+
+/* ===== Download PDF CV + restored social pills (2026-12-28) =====
+   CV: deliberately NOT on the hero poster (ROOTS, 2026-12-28).
+   It sits where a reader looks for it: beside Full Profile in
+   the home About section, on the About page profile, and in
+   the Contact LinkedIn card. Social: the previous logo circles enlarge
+   into name pills on laptop hover/focus, Facebook included.
+   Bug-free by construction: each pill expands centred into the
+   gaps on both sides with equal negative margins, so its layout
+   footprint never changes — neighbours, cards and page layout
+   cannot move, jump or resize, and the pill stays inside the
+   card padding so nothing clips. Width and margins share one
+   timing curve, so hover in, out and across is one smooth glide
+   with no flicker. Phone: logo circles only, tap goes straight
+   to the link. */
+.cv-btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.cv-contact-row{margin-top:18px}
+/* --- social circles -> name pills, laptop hover/focus --- */
+.social-row{display:flex;flex-wrap:nowrap;align-items:center;
+ justify-content:space-between;gap:0;min-height:52px;overflow:visible}
+#view-contact .social-row{flex-wrap:nowrap}
+.foot-social .social-row{width:min(620px,100%);margin-inline:auto}
+.social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+ --s:52px;--w:118px;position:relative;flex:0 0 auto!important;
+ width:var(--s);min-width:var(--s);max-width:none;height:var(--s);
+ min-height:var(--s);margin:0;padding:0;border-radius:999px;
+ background:linear-gradient(145deg,#4a2d17,#2a170a);
+ border:1.5px solid rgba(201,167,106,.55);color:#f3ead9!important;
+ text-decoration:none!important;overflow:hidden;translate:none;
+ transform:none;z-index:1;
+ transition:width .5s cubic-bezier(.22,1,.36,1),
+  margin .5s cubic-bezier(.22,1,.36,1),border-color .35s var(--glide),
+  box-shadow .35s var(--glide),color .35s var(--glide)}
+.social-link[data-social="linkedin"]{--w:112px}
+.social-link[data-social="facebook"]{--w:116px}
+.social-link[data-social="instagram"]{--w:122px}
+.social-link[data-social="whatsapp"]{--w:124px}
+.social-link[data-social="email"]{--w:90px}
+.social-link svg{position:absolute;left:50%;top:50%;width:21px;height:21px;
+ padding:0;box-sizing:border-box;border:0;border-radius:0;background:none;
+ color:#e8cf9f;opacity:1;transform:translate(-50%,-50%) scale(1);
+ box-shadow:none;pointer-events:none;
+ transition:opacity .25s ease,transform .45s cubic-bezier(.22,1,.36,1),
+  color .35s var(--glide)}
+.social-name{position:absolute;inset:0;display:flex;align-items:center;
+ justify-content:center;white-space:nowrap;pointer-events:none;
+ font-size:.9rem;font-weight:700;line-height:1;letter-spacing:.01em;
+ color:inherit;opacity:0;transform:translateY(2px) scale(.97);
+ transition:opacity .32s ease .1s,transform .45s cubic-bezier(.22,1,.36,1)}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ .social-link:hover,#view-contact .ccard a.social-link:hover,
+ .foot-social a.social-link:hover{width:var(--w);z-index:3;
+  margin-left:calc((var(--s) - var(--w))/2);
+  margin-right:calc((var(--s) - var(--w))/2);
+  border-color:rgba(143,185,226,.95);color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
+   0 0 0 1px rgba(47,110,163,.55),0 16px 30px rgba(16,61,93,.42)}
+ .social-link:hover .social-name{opacity:1;transform:none}
+ .social-link:hover svg{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+}
+@media(min-width:861px){
+ .social-link:focus-visible,#view-contact .ccard a.social-link:focus-visible,
+ .foot-social a.social-link:focus-visible{width:var(--w);z-index:3;
+  margin-left:calc((var(--s) - var(--w))/2);
+  margin-right:calc((var(--s) - var(--w))/2);
+  border-color:rgba(143,185,226,.95);color:#fff!important;
+  outline:3px solid #d9b878;outline-offset:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
+   0 0 0 1px rgba(47,110,163,.55),0 16px 30px rgba(16,61,93,.42)}
+ .social-link:focus-visible .social-name{opacity:1;transform:none}
+ .social-link:focus-visible svg{opacity:0;
+  transform:translate(-50%,-50%) scale(.55)}
+ /* narrow laptops: contact circles settle 3 over 2 so every pill
+    still expands into clear gap, never over a neighbour */
+ @media(max-width:1180px){
+  #view-contact .social-row{flex-wrap:wrap;justify-content:space-between;
+   row-gap:16px;max-width:320px;margin-inline:auto;width:100%}
+ }
+}
+/* phone: logo circles only, tap goes straight to the link */
+@media(max-width:860px){
+ .social-row,#view-contact .social-row,.foot-social .social-row{
+  flex-wrap:wrap;justify-content:center;gap:14px;min-height:0}
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  flex:0 0 auto!important;width:52px;min-width:52px;height:52px;
+  min-height:52px;margin:0}
+ .social-link:hover,.social-link:focus-visible,.social-link.is-open{
+  width:52px;margin:0;box-shadow:none}
+ .social-link .social-name,.social-link:hover .social-name,
+ .social-link:focus-visible .social-name{opacity:0}
+ .social-link svg,.social-link:hover svg,.social-link:focus-visible svg{
+  opacity:1;transform:translate(-50%,-50%) scale(1)}
+ .social-link:focus-visible{outline:3px solid #d9b878;outline-offset:2px}
+ .social-link:active svg{transform:translate(-50%,-50%) scale(.94)}
+}
+@media(prefers-reduced-motion:reduce){
+ .social-link,.social-link svg,.social-name{transition:none}
+}
+@media print{
+ .social-link{width:auto;padding:12px 28px}
+ .social-link svg{display:none}
+ .social-name{position:static;opacity:1;transform:none;color:var(--navy)}
+}
+
+/* --- contact artefact removal: no bands, ghost or glow layers ---
+   Diagnosis: the facade-grid layer (section.block:before, vertical
+   mullion lines every eighth of the content column) sat behind the
+   translucent glass contact cards, so its vertical lines showed
+   through the LinkedIn, Connect and Areas cards as translucent
+   bands, most visible while hovering the socials repainted the
+   card glow layer. Fix, contact only: no grid layer behind the
+   cards, cards painted with an opaque smooth gradient (no hard
+   sheen stop, no translucency for anything to show through), the
+   hover glow pseudo-layer removed, no card lift/tilt/focus drift,
+   no backdrop filter, and the social pill glow layer removed.
+   Cursor ring stays. It must NOT get paint containment: the
+   tracker box is 0x0 with the ring overflowing it, and
+   contain:paint clips descendants to that 0x0 box, which hid
+   the approved laptop cursor follow completely (ROOTS caught
+   it, 2026-12-28; he never asked for it to be removed).
+   Layout/style containment only, as before this fix. */
+section.contact-sec:before{content:none!important;background:none!important}
+#view-contact .ccard{
+ background:linear-gradient(150deg,#4a2d17 0%,#38200f 55%,#2a170a 100%);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ transition:border-color .4s var(--glide)}
+#view-contact .ccard.reveal.pre.in{
+ transition:opacity .7s var(--ease) var(--d,0s),
+  transform .7s var(--ease) var(--d,0s),border-color .4s var(--glide)}
+#view-contact .ccard:hover,#view-contact .ccard:focus-within,
+#view-contact .ccard:active{translate:none;rotate:none;transform:none}
+#view-contact .ccard:after,.social-link:after{
+ content:none!important;opacity:0!important;box-shadow:none!important}
+#view-contact .contact-cards{perspective:none}
+.social-link{-webkit-backdrop-filter:none;backdrop-filter:none}
+#amCursor{contain:layout style}
+.cur-ring,.cur-dot{will-change:auto;backface-visibility:hidden}
+@media print{#view-contact .ccard{background:#fff}}
+
+/* --- laptop socials: no hover shake (ROOTS, 2026-12-28) ---
+   The little shake came from several small motions fighting:
+   width and negative margins animating together inside a flex
+   row that redistributed its free space every frame, the name
+   scaling/rising, the icon shrinking, and border/shadow/colour
+   running on a different clock from the expansion. Now each
+   circle sits in a fixed 52px grid slot and only its width
+   eases, centred in that slot, so its centre and every
+   neighbour stay exactly still and no layout moves. Name and
+   icon only cross-fade, and every property shares one smooth
+   ease and duration. Narrow-laptop contact keeps its 3-over-2
+   wrap; phone/touch rules below still win over all of this. */
+@media(min-width:861px){
+ .social-row,#view-contact .social-row,.foot-social .social-row{
+  display:grid;grid-template-columns:repeat(5,52px);
+  justify-content:space-between;align-items:center;gap:0}
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  justify-self:center;margin:0;backface-visibility:hidden}
+ .social-link .social-name{transform:none;
+  -webkit-font-smoothing:antialiased}
+ .social-link svg{transform:translate(-50%,-50%)}
+ @media(max-width:1180px){
+  #view-contact .social-row{display:flex}
+ }
+}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ .social-link:hover,#view-contact .ccard a.social-link:hover,
+ .foot-social a.social-link:hover{margin:0}
+ .social-link:hover .social-name{transform:none}
+ .social-link:hover svg{transform:translate(-50%,-50%)}
+}
+@media(min-width:861px){
+ .social-link:focus-visible,#view-contact .ccard a.social-link:focus-visible,
+ .foot-social a.social-link:focus-visible{margin:0}
+ .social-link:focus-visible .social-name{transform:none}
+ .social-link:focus-visible svg{transform:translate(-50%,-50%)}
+}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  transition:width .45s cubic-bezier(.4,0,.2,1),
+   border-color .45s cubic-bezier(.4,0,.2,1),
+   box-shadow .45s cubic-bezier(.4,0,.2,1),
+   color .45s cubic-bezier(.4,0,.2,1)}
+ .social-link svg{transition:opacity .45s cubic-bezier(.4,0,.2,1),
+   color .45s cubic-bezier(.4,0,.2,1)}
+ .social-link .social-name{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+}
+
+/* --- phone/touch socials: circular hit box, no animation ---
+   ROOTS, 2026-12-28: on phone the bottom socials are circles, so
+   the hit box is the circle itself and there are no animations.
+   clip-path makes the tappable area exactly the visible circle:
+   the square corners around it cannot be tapped, and there is no
+   rectangular tap highlight. Every transition and state change
+   (hover enlarge, lift, glow, tap scale, colour drift) is off on
+   phone and on any coarse-pointer touch screen; a tap goes
+   straight to the link. Laptop hover/focus pills are untouched:
+   they only apply at min-width:861px with a fine pointer. */
+@media(max-width:860px),(hover:none) and (pointer:coarse){
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  width:52px;min-width:52px;max-width:52px;height:52px;min-height:52px;
+  margin:0;padding:0;border-radius:50%;
+  clip-path:circle(50% at 50% 50%);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  translate:none;transform:none;box-shadow:none;
+  transition:none!important;animation:none!important}
+ .social-link svg,.social-link .social-name{
+  transition:none!important;animation:none!important}
+ .social-link:hover,.social-link:active,.social-link.is-open,
+ .social-link:last-child:hover,.social-link:last-child:active,
+ .social-link:last-child.is-open,
+ #view-contact .ccard a.social-link:hover,
+ #view-contact .ccard a.social-link:active,
+ .foot-social a.social-link:hover,.foot-social a.social-link:active{
+  width:52px;min-width:52px;max-width:52px;height:52px;min-height:52px;
+  margin:0;padding:0;translate:none;transform:none;box-shadow:none;
+  background:linear-gradient(145deg,#4a2d17,#2a170a);
+  border-color:rgba(201,167,106,.55);color:#f3ead9!important}
+ .social-link:hover svg,.social-link:active svg,
+ .social-link.is-open svg,.social-link:focus-visible svg{
+  opacity:1;transform:translate(-50%,-50%);color:#e8cf9f;
+  border:0;box-shadow:none}
+ .social-link .social-name,.social-link:hover .social-name,
+ .social-link:active .social-name,.social-link.is-open .social-name,
+ .social-link:focus-visible .social-name{
+  opacity:0;transform:none}
+ /* keyboard focus stays visible without an outline the circular
+    clip would cut off: the ring itself changes, instantly */
+ .social-link:focus-visible,
+ #view-contact .ccard a.social-link:focus-visible,
+ .foot-social a.social-link:focus-visible{
+  width:52px;min-width:52px;max-width:52px;height:52px;min-height:52px;
+  margin:0;padding:0;translate:none;transform:none;box-shadow:none;
+  outline:none;border-color:rgba(143,185,226,.95);color:#f3ead9!important}
+}
+
+/* --- laptop hero: original poster restored (ROOTS, 2026-12-28) ---
+   Pills approved; laptop hero back to the original light poster
+   (hero-poster-laptop-blend-*, straight edge blended) that was in
+   place before the navy phone-background change. The navy laptop
+   ground rule is removed, so .hero-poster keeps its original
+   #f2ead9 ground. Phone poster, cursor and socials unchanged. */
+
+/* --- bottom socials, laptop: closer at rest, neighbours pushed ---
+   ROOTS, 2026-12-28: circles sit close together at rest; on
+   hover the pill enlarges and smoothly pushes its neighbours
+   aside to fit, then everything returns smoothly. The row is a
+   centred flex row, so the expansion itself moves neighbours
+   (no overlap, no fixed slots, no negative margins, nothing
+   clipped: the widest hover row still fits the contact card).
+   One duration/ease for width, border, shadow and colour, and
+   name/icon only cross-fade, so there is no shake. Phone and
+   coarse-pointer rules above are untouched and still win there. */
+@media(min-width:861px){
+ .social-row,#view-contact .social-row,.foot-social .social-row{
+  display:flex;flex-wrap:nowrap;justify-content:center;
+  align-items:center;gap:10px;overflow:visible}
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  flex:0 0 auto!important;width:52px;min-width:52px;height:52px;
+  min-height:52px;margin:0;justify-self:auto}
+}
+@media(min-width:861px) and (max-width:1180px){
+ .social-row,#view-contact .social-row,.foot-social .social-row{gap:8px}
+ .social-link[data-social="linkedin"]{--social-w:124px}
+ .social-link[data-social="facebook"]{--social-w:130px}
+ .social-link[data-social="instagram"]{--social-w:136px}
+ .social-link[data-social="whatsapp"]{--social-w:138px}
+ .social-link[data-social="email"]{--social-w:102px}
+}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ .social-link:hover,#view-contact .ccard a.social-link:hover,
+ .foot-social a.social-link:hover,
+ .social-link:last-child:hover,
+ #view-contact .ccard a.social-link:last-child:hover{
+  width:var(--social-w);margin:0}
+}
+@media(min-width:861px){
+ .social-link:focus-visible,#view-contact .ccard a.social-link:focus-visible,
+ .foot-social a.social-link:focus-visible,
+ .social-link:last-child:focus-visible{
+  width:var(--social-w);margin:0}
+}
+
+/* --- approved laptop hero, clean whole-person cutout; phone previous ---
+   ROOTS, 2026-12-28: laptop keeps the approved sample design
+   (Doha skyline and dhow, navy arch with brass line, blush-sand
+   ground, name/title centred a bit down on the left, thick brass
+   rule, no dash, no NEBOSH/IOSH), but the person is now his
+   approved photo as one whole-person cutout fitted cleanly over
+   the design (hero-approved2-laptop-*): no face-only blend, no
+   washed face or neck, no fringe. Name and title are set in the
+   elegant premium Cinzel serif of the approved sample, not Anton.
+   Phone is back to the previous hero (his navy poster cropped at
+   the red line, hero-poster-phone-navy-crop-*), whose baked-in
+   text stands alone, so the live lockup is laptop-only and the
+   earlier phone poster rules above govern untouched. Pills,
+   cursor follow, socials and CV placement are
+   unchanged. */
+.hero-lockup{display:none}
+@media(min-width:861px){
+ .hero-poster .bg img{object-position:50% 42%}
+ .hero-lockup{display:block;position:absolute;z-index:2;text-align:center;
+  pointer-events:none;left:1.5vw;width:min(43vw,780px);top:55%;
+  transform:translateY(-50%)}
+ .hero-name{font-family:Cinzel,serif;font-weight:800;text-transform:uppercase;
+  color:#0a2d5c;line-height:1.12;letter-spacing:.03em;margin:0;
+  font-size:min(5.4vw,9.5vh,6.2rem)}
+ .hero-dot{color:#17c964}
+ .hero-role{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;color:#5d3a22;margin:22px 0 0;white-space:nowrap;
+  font-size:clamp(.78rem,1.05vw,1.1rem)}
+ .hero-rule{display:block;height:6px;width:74%;margin:20px auto 0;
+  background:linear-gradient(90deg,transparent,#b08d57 12%,#c9a76a 50%,#b08d57 88%,transparent);
+  clip-path:polygon(0 50%,4% 0,96% 0,100% 50%,96% 100%,4% 100%)}
+ .hero-place{display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:Archivo,sans-serif;font-weight:600;color:#5d3a22;
+  margin:20px 0 0;font-size:clamp(.98rem,1.35vw,1.3rem)}
+ .hero-place svg{color:#b08d57;flex:none}
+}
+
+/* phone swipe navigation feedback pill (subtle, laptop never sees it) */
+.swipe-pill{position:fixed;left:50%;z-index:9998;pointer-events:none;
+ bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ transform:translate(-50%,8px);opacity:0;
+ background:rgba(42,23,10,.92);color:#f3ead9;border:1px solid rgba(201,167,106,.6);
+ font:600 .85rem/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;
+ padding:11px 18px;border-radius:999px;white-space:nowrap;
+ box-shadow:0 12px 28px rgba(29,15,5,.35);
+ transition:opacity .25s ease,transform .25s ease}
+.swipe-pill.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:861px){.swipe-pill{display:none}}
+@media(prefers-reduced-motion:reduce){.swipe-pill{transition:opacity .15s ease;transform:translate(-50%,0)}}
+
+/* --- ROOTS 2026-12-28: top bar in hero Cinzel, hero words centred,
+   phone swipe guide. Hero keeps its Cinzel; the top-bar brand
+   lockup now matches it (name + title), sized down because Cinzel
+   runs wider than the old Anton. Laptop hero lockup is centred in
+   the left area (0 to the cutout at ~57%): left 1vw + 52vw wide
+   puts its centre at 27vw, and every line is full-width centred.
+   The role line previously kept an old max-width:48ch with no auto
+   margins, so it sat left of the name; that is removed here, its
+   size eased so the whole title fits inside the lockup, and
+   padding-left equal to the letter-spacing cancels the trailing
+   tracking that shifts centred tracked text off centre. --- */
+header.site .brand b{font-family:Cinzel,Georgia,serif;font-weight:800;
+ font-size:1.16rem;letter-spacing:.02em;line-height:1.15}
+header.site .brand span{font-family:Cinzel,Georgia,serif;font-weight:700;
+ font-size:.57rem;letter-spacing:.135em;margin-top:2px}
+@media(max-width:860px){
+ header.site .brand b{font-size:1rem}
+ header.site .brand span{font-size:.49rem;letter-spacing:.085em}
+}
+@media(min-width:861px){
+ /* ROOTS, 2026-12-28: name, title, brass rule and location fit
+    on the left side only, centred within the left 42% and clear
+    of the skyline, dhow and portrait behind them. The block
+    moves a bit left (centre 27vw to 21vw) and eases down only
+    slightly, so the approved size and Cinzel stay mostly as-is:
+    the widest line, the brass rule, now ends near 36vw, before
+    the first towers. */
+ .hero-lockup{left:0;width:42vw;display:flex;flex-direction:column;
+  align-items:center}
+ .hero-name{width:100%;text-align:center;padding-left:.03em;
+  font-size:min(4.9vw,8.6vh,5.6rem)}
+ .hero-role{width:100%;max-width:none;margin:22px auto 0;text-align:center;
+  padding-left:.09em;letter-spacing:.09em;
+  font-size:clamp(.62rem,.86vw,1.05rem)}
+ .hero-rule{width:72%}
+ .hero-place{width:100%;font-size:clamp(.92rem,1.2vw,1.18rem)}
+}
+
+/* Phone swipe guide: quiet dots between two chevrons, centred at
+   the bottom clear of the replay (left) and WhatsApp (right)
+   pills, showing there are pages ahead and behind. The current
+   page is the long brass dot; the chevron toward a dead end dims.
+   Display only, never blocks a tap or scroll; laptop never sees it. */
+.swipe-guide{display:none}
+@media(max-width:860px){
+ .swipe-guide{position:fixed;left:50%;z-index:64;pointer-events:none;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);display:flex;align-items:center;gap:9px;
+  background:rgba(42,23,10,.78);border:1px solid rgba(201,167,106,.45);
+  border-radius:999px;padding:8px 13px;
+  box-shadow:0 10px 24px rgba(29,15,5,.28)}
+ .swipe-guide .sg-arrow{color:#e8cf9f;font-size:1.05rem;line-height:1;
+  font-weight:700;transition:opacity .3s ease}
+ .swipe-guide .sg-arrow.sg-dim{opacity:.25}
+ .swipe-guide .sg-dots{display:flex;align-items:center;gap:6px}
+ .swipe-guide .sg-dots i{width:6px;height:6px;border-radius:999px;
+  background:rgba(246,237,227,.45);display:block;
+  transition:width .35s ease,background-color .35s ease}
+ .swipe-guide .sg-dots i.on{width:18px;background:#c9a76a}
+ html.cert-open .swipe-guide{opacity:0;visibility:hidden}
+ body:has(nav.main.open) .swipe-guide{opacity:0;visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .swipe-guide .sg-dots i,.swipe-guide .sg-arrow{transition:none}
+}
+
+/* Bug-audit guards: Replay never traps reduced-motion visitors
+   behind an invisible intro, and never floats over a certificate. */
+@media(prefers-reduced-motion:reduce){.replay{display:none!important}}
+html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
+
+/* --- social pills, laptop: no small blue box on hover (ROOTS) ---
+   The box was a leftover from the earlier stable-circles design:
+   its .social-link:hover svg rule still gave the 21px icon a blue
+   ring shadow (0 0 0 1px) plus a blue drop shadow on hover/focus.
+   The restored pill design reset the icon's border and radius but
+   not that hover shadow, and only opacity transitions on the
+   icon, so a small blue rectangle popped in around the fading
+   logo while the pill expanded. The icon now carries no border,
+   background, shadow or outline in any state; it only cross-fades
+   with the name as before. The pill's own blue border/glow, the
+   smooth neighbour push, and all phone rules are unchanged.
+   Selection and the browser's default mouse-focus outline are
+   also off on the pills so no blue rectangle can appear from
+   dragging across or clicking one; keyboard focus keeps its
+   brass outline. */
+@media(min-width:861px){
+ .social-link,#view-contact .ccard a.social-link,.foot-social a.social-link{
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+ .social-link:focus:not(:focus-visible),
+ #view-contact .ccard a.social-link:focus:not(:focus-visible),
+ .foot-social a.social-link:focus:not(:focus-visible){outline:none}
+ .social-link svg,.social-link:hover svg,.social-link:active svg,
+ .social-link:focus-visible svg,.social-link.is-open svg,
+ #view-contact .ccard a.social-link:hover svg,
+ #view-contact .ccard a.social-link:focus-visible svg,
+ .foot-social a.social-link:hover svg,
+ .foot-social a.social-link:focus-visible svg{
+  border:0;border-color:transparent;border-radius:0;background:none;
+  box-shadow:none;outline:none}
+ .social-link:active svg{transform:translate(-50%,-50%)}
+}
+
+/* --- Experience photo + Professional Experience cards: hover
+   glow like the rest (ROOTS, 2026-12-28) ---
+   Why these did not glow: the calm-luxury cleanup switched every
+   .ccard:after off with display:none!important, which also killed
+   the pre-painted brass glow layer the other cards cross-fade in
+   on hover, and the Experience photo never had a glow layer at
+   all (its hover shadow was reset to the resting shadow). Its
+   image zoom was also dead: scroll parallax writes an inline
+   transform on the photo, overriding the hover scale, with no
+   transition. Now, laptop only: both cards and the photo lift
+   5px like the other cards, borders brighten, and the same brass
+   glow fades in by opacity (outer ring on the cards, inset ring
+   on the photo because its frame clips overflow, exactly as the
+   service cards do). Resting shadows never change, so nothing
+   snaps, jumps or clips. The photo zooms through the independent
+   scale property, which multiplies with the parallax transform
+   instead of fighting it, on the same glide as the other image
+   zooms. Card text holds still like the rest. Contact cards keep
+   their artefact-free no-glow treatment; phone is untouched. */
+@media(min-width:861px){
+ section.expertly-sec .ccard{
+  transition:translate .65s var(--glide),border-color .5s var(--glide)}
+ section.expertly-sec .ccard:after{
+  content:"";display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  background:none;transform:none;width:auto;height:auto;
+  box-shadow:0 0 0 1.5px rgba(176,141,87,.85),
+   0 22px 46px rgba(176,141,87,.36);
+  transition:opacity .6s var(--glide)}
+ section.expertly-sec .ccard:hover h3,
+ section.expertly-sec .ccard:hover p{transform:none}
+ .expertise-photo,.expertly-photo{
+  transition:translate .65s var(--glide),border-color .5s var(--glide)}
+ .expertise-photo:after,.expertly-photo:after{
+  content:"";display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:2;opacity:0;
+  background:none!important;
+  box-shadow:inset 0 0 0 1.5px rgba(201,167,106,.95),
+   inset 0 0 46px rgba(176,141,87,.30);
+  transition:opacity .6s var(--glide)}
+ .expertise-photo img,.expertly-photo img{scale:1;
+  transition:scale .8s var(--glide),filter .45s var(--glide)}
+}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ section.expertly-sec .ccard:hover{translate:0 -5px;rotate:none;
+  border-color:rgba(47,110,163,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+   0 0 0 1px rgba(176,141,87,.25),0 16px 36px rgba(0,0,0,.30)}
+ section.expertly-sec .ccard:hover:after{opacity:1}
+ .expertise-photo:hover,.expertly-photo:hover{translate:0 -5px;
+  border-color:rgba(201,167,106,.95);
+  box-shadow:0 14px 30px rgba(29,15,5,.22),
+   0 24px 48px rgba(176,141,87,.14)}
+ .expertise-photo:hover:after,.expertly-photo:hover:after{opacity:1}
+ .expertise-photo:hover img,.expertly-photo:hover img{scale:1.045;
+  filter:brightness(1.05) saturate(1.03)}
+}
+@media(min-width:861px){
+ section.expertly-sec .ccard:focus-within{translate:0 -5px;rotate:none;
+  border-color:rgba(47,110,163,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+   0 0 0 1px rgba(176,141,87,.25),0 16px 36px rgba(0,0,0,.30)}
+ section.expertly-sec .ccard:focus-within:after{opacity:1}
+}
+@media(min-width:861px) and (prefers-reduced-motion:reduce){
+ section.expertly-sec .ccard,.expertise-photo,.expertly-photo,
+ section.expertly-sec .ccard:after,
+ .expertise-photo:after,.expertly-photo:after,
+ .expertise-photo img,.expertly-photo img{transition:none}
+ section.expertly-sec .ccard:hover,.expertise-photo:hover,
+ .expertly-photo:hover{translate:none}
+ .expertise-photo:hover img,.expertly-photo:hover img{scale:1;filter:none}
+}
+@media print{
+ section.expertly-sec .ccard:after,
+ .expertise-photo:after,.expertly-photo:after{display:none!important}
+}
+
+/* --- sitewide hover glow consistency, laptop (ROOTS, 2026-12-28) ---
+   Audit of every card/image type. Already glowing like the rest:
+   service cards, certificate cards, FAQ cards, project/marquee
+   cards, expertise blocks, topic groups, certificate buttons and
+   the quote form (brass glow layer or shadow, lift, image zoom).
+   Missing or broken, fixed here with the same recipe (lift 5px,
+   brightened border, brass glow cross-faded by opacity, resting
+   shadow unchanged so nothing snaps):
+   - Contact cards: glow layer and lift were removed during the
+     contact artefact fix; the cards are opaque and the grid layer
+     behind them is gone, so the glow returns safely with no bands.
+   - Insights cards, Next Steps path cards: no glow layer (path
+     shadow also snapped, its transition never included it, and
+     its text drifted while other cards' text holds still).
+   - About collage photos and Insights article figures: image
+     zoom was dead (parallax inline transform overrides hover
+     scale) or absent; zoom now uses the independent scale
+     property like the Experience photo, with an inset glow ring
+     because the frames clip overflow.
+   - On Site panels: hover ring shadow snapped; it now eases.
+   - Service key list rows: border only; now a soft glow too.
+   Static labels (credential strip, site chips) are not cards and
+   stay still. Phone and coarse pointers are untouched. */
+@media(min-width:861px){
+ #view-contact .ccard{
+  transition:translate .65s var(--glide),border-color .5s var(--glide)}
+ #view-contact .ccard.reveal.pre.in{
+  transition:opacity .7s var(--ease) var(--d,0s),
+   transform .7s var(--ease) var(--d,0s),
+   translate .65s var(--glide),border-color .5s var(--glide)}
+ #view-contact .ccard:after{
+  content:""!important;display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  background:none;transform:none;width:auto;height:auto;
+  box-shadow:0 0 0 1.5px rgba(176,141,87,.85),
+   0 22px 46px rgba(176,141,87,.36)!important;
+  transition:opacity .6s var(--glide)}
+ #view-contact .ccard:hover h3,#view-contact .ccard:hover p{transform:none}
+ .ins-card{position:relative;isolation:isolate}
+ .ins-card:after{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;z-index:3;opacity:0;
+  box-shadow:inset 0 0 0 1.5px rgba(201,167,106,.95),
+   inset 0 0 46px rgba(176,141,87,.24);
+  transition:opacity .6s var(--glide)}
+ .path{transition:translate .65s var(--glide),border-color .5s var(--glide),
+  background-color .5s var(--glide),box-shadow .5s var(--glide)}
+ .path:after{content:""!important;display:block!important;position:absolute;
+  inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;
+  background:none;transform:none;width:auto;height:auto;
+  box-shadow:inset 0 0 0 1.5px rgba(201,167,106,.95),
+   inset 0 0 46px rgba(176,141,87,.28);
+  transition:opacity .6s var(--glide)}
+ .collage .main-img,.ins-fig{position:relative}
+ .collage .main-img:after,.collage .small-img:after,.ins-fig:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;
+  box-shadow:inset 0 0 0 1.5px rgba(201,167,106,.95),
+   inset 0 0 46px rgba(176,141,87,.28);
+  transition:opacity .6s var(--glide)}
+ .collage .main-img img,.collage .small-img img,.ins-fig img{scale:1;
+  transition:scale .8s var(--glide),filter .45s var(--glide)}
+ .acc button{transition:flex .9s var(--glide),box-shadow .45s var(--glide)}
+ .keylist li{transition:border-color .5s var(--glide),
+  transform .6s var(--glide),box-shadow .5s var(--glide)}
+}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ #view-contact .ccard:hover{translate:0 -5px;rotate:none;transform:none;
+  border-color:rgba(47,110,163,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+   0 0 0 1px rgba(176,141,87,.25),0 16px 36px rgba(0,0,0,.30)}
+ #view-contact .ccard:hover:after{opacity:1!important}
+ .ins-card:hover:after{opacity:1}
+ .path:hover:after{opacity:1}
+ .path:hover .pn,.path:hover b,.path:hover span.d{transform:none}
+ .collage .main-img:hover:after,.collage .small-img:hover:after,
+ .ins-fig:hover:after{opacity:1}
+ .collage .main-img:hover img,.collage .small-img:hover img,
+ .ins-fig:hover img{scale:1.045;filter:brightness(1.05) saturate(1.03)}
+ .keylist li:hover{border-color:rgba(201,167,106,.9);
+  box-shadow:0 0 0 1px rgba(176,141,87,.35),0 14px 30px rgba(58,32,16,.14)}
+}
+@media(min-width:861px){
+ #view-contact .ccard:focus-within{translate:0 -5px;rotate:none;
+  border-color:rgba(47,110,163,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+   0 0 0 1px rgba(176,141,87,.25),0 16px 36px rgba(0,0,0,.30)}
+ #view-contact .ccard:focus-within:after{opacity:1!important}
+ .ins-card:focus-visible:after{opacity:1}
+ .path:focus-visible:after{opacity:1}
+}
+@media(min-width:861px) and (prefers-reduced-motion:reduce){
+ #view-contact .ccard,#view-contact .ccard:after,.ins-card:after,
+ .path,.path:after,.acc button,.keylist li,
+ .collage .main-img:after,.collage .small-img:after,.ins-fig:after,
+ .collage .main-img img,.collage .small-img img,.ins-fig img{
+  transition:none}
+ #view-contact .ccard:hover{translate:none}
+ .collage .main-img:hover img,.collage .small-img:hover img,
+ .ins-fig:hover img{scale:1;filter:none}
+}
+@media print{
+ #view-contact .ccard:after,.ins-card:after,.path:after,
+ .collage .main-img:after,.collage .small-img:after,.ins-fig:after{
+  display:none!important}
+}

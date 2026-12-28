@@ -6,7 +6,7 @@ Live site: https://augustinemuhuta.com/
 
 ## Publishing (GitHub Pages)
 
-This repository root is the publish root: `index.html`, `assets/`, `sitemap.xml`, `robots.txt`, `CNAME` and `404.html`. GitHub Pages should publish from the `main` branch, root folder. The old single large HTML file is replaced by this structure.
+This repository root is the publish root: `index.html`, `assets/` (including the downloadable CV at `assets/augustine-muhuta-cv.pdf`), `sitemap.xml`, `robots.txt`, `CNAME`, `404.html` and `.nojekyll`. GitHub Pages should publish from the `main` branch, root folder.
 
 ## Updating
 

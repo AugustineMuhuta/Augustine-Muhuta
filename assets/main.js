@@ -1,4 +1,4 @@
-/* Augustine main app, built on the SEVA website system. External so the intro never pays its parse cost:
+/* Augustine main app, built on the website system. External so the intro never pays its parse cost:
    index.html injects this only after the doors finish (or at once
    on refresh / deep link / Arabic). */
 /* app init deferred until the doors finish (English intro only):
@@ -37,7 +37,7 @@ var CLIENTS=[
 ["proj-rope","Msheireb Downtown Doha","Project Site","Glass fixing and silicone application within the Msheireb district.","Briefing, inspection and supervision of site crews in a busy urban construction setting."],
 ["proj-scaffold","Al Reem Tower","Project Site","Cladding works on a high-rise tower in Doha.","Controls for work at height, scaffold and access equipment, including anchor points, exclusion zones and rescue arrangements."],
 ["proj-glass","Emir’s Private Office Villa","Project Site","Construction works at a private office villa.","Supervision of access, lifting and finishing work, with particular care for the protection of the property."],
-["real-manlift","SEVA Trading & Contracting W.L.L.","Employer","Occupational Health and Safety Officer since November 2025.","Occupational health and safety supervision on major projects in Qatar.","Manlift set up at night inside a coned and barricaded work area","50% 68%"]];
+["real-manlift","Doha, Qatar","Current Role","Occupational Health and Safety Officer since November 2025.","Occupational health and safety supervision on major projects in Qatar.","Manlift set up at night inside a coned and barricaded work area","50% 68%"]];
 var REVIEWS=[
 ["NEBOSH International General Certificate","An occupational health and safety qualification covering risk management, workplace hazards and the legal framework for safety management.","Issued October 2025","NEBOSH","cert-nebosh"],
 ["IOSH Managing Safely","A health and safety management qualification for supervisors, covering risk assessment, incident investigation and the development of a positive safety culture.","Issued December 2025","IOSH","cert-iosh"],
@@ -45,9 +45,9 @@ var REVIEWS=[
 ["Work at Height Safety Training","Training in fall protection, harness use and safe systems of work for scaffold, MEWP, cradle and rope-access tasks.","Valid until June 2028","Leaders Training Centre","cert-work-at-height"],
 ["Basic First Aid and CPR","Training in the provision of an immediate first response on site, including cardiopulmonary resuscitation, pending the arrival of medical assistance.","Valid until June 2028","Leaders Training Centre","cert-first-aid"],
 ["Basic Fire Warden Safety Training","Training in fire prevention, evacuation responsibilities and the use of fire extinguishers in site emergencies.","Valid until June 2028","Leaders Training Centre","cert-fire-warden"]];
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function pad(n){return (n<10?"0":"")+n}
-/* English only personal site: identity helpers keep the SEVA app
+/* English only personal site: identity helpers keep the app
    structure and animation code unchanged. */
 function isAr(){return false}
 function t(en){return en}
@@ -171,7 +171,7 @@ function armNearWarm(){
    Quotes stay in their original wording in both languages. */
 var revSeq=0;
 function revCard(r,feat){
- var cert=r[4]?'<button type="button" class="cert-view-btn" data-cert="'+r[4]+'" data-cert-title="'+esc(r[0])+'" aria-label="View the actual '+esc(r[0])+' certificate full screen"><img src="assets/'+r[4]+'-thumb.webp" alt="Actual certificate: '+esc(r[0])+', Augustine Muhuta" width="640" height="452" loading="eager" decoding="async" draggable="false"><span class="cert-view-cta">View certificate <span aria-hidden="true">⤢</span></span></button>':"";
+ var cert=r[4]?'<button type="button" class="cert-view-btn" data-cert="'+r[4]+'" data-cert-title="'+esc(r[0])+'" aria-label="View the actual '+esc(r[0])+' certificate full-screen"><img src="assets/'+r[4]+'-thumb.webp" alt="Actual certificate: '+esc(r[0])+', Augustine Muhuta" width="640" height="452" loading="eager" decoding="async" draggable="false"><span class="cert-view-cta">View certificate <span aria-hidden="true">⤢</span></span></button>':"";
  return '<article class="rev reveal'+(feat?" rev-featured":"")+'">'+cert+'<h3 class="cert-name">'+esc(r[0])+'</h3><p class="rev-excerpt">'+esc(r[1])+'</p><div class="rev-foot"><div class="who">'+esc(r[3])+'</div><div class="src">'+esc(r[2])+'</div></div></article>'}
 function logoAlt(name){return name}
 /* Deferred rendering: first paint only builds the home service cards and the
@@ -203,7 +203,7 @@ function markLoadedImgs(scope){
 var ARTICLES=[
 {slug:"toolbox-talk-not-a-signature-exercise",title:"A toolbox talk is not a signature exercise",
  category:"Toolbox Talks",published:"2026-12-24",read:"3 min read",
- img:"real-night-toolbox",alt:"Augustine Muhuta in a green helmet leading a night toolbox talk with the SEVA team",
+ img:"real-night-toolbox",alt:"Augustine Muhuta in a green helmet leading a night toolbox talk with his site team",
  lede:"A signed attendance sheet proves that people were present. It does not prove that anyone understood the work.",
  ex:"A signed sheet proves people were present. It does not prove anyone understood the work, the hazards, or what to do when something changes.",
  desc:"A toolbox talk is not a signature exercise. Augustine Muhuta on briefings that start with today's task, use language the crew understands, and check that the message landed."},
@@ -254,6 +254,8 @@ function renderInsList(animate){
   :'<p class="ins-empty">No insights in this topic yet.</p>';
  if(animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   g.classList.remove("ins-fade");void g.offsetWidth;g.classList.add("ins-fade");}
+ var feat=document.getElementById("insightsFeatured");
+ if(feat)feat.style.display=insTopic==="All"?"":"none";
  var c=document.getElementById("insCount");
  if(c)c.textContent=insTopic==="All"
   ?"All Insights · "+all.length+(all.length===1?" article":" articles")
@@ -316,13 +318,13 @@ function renderDynamic(forceView,forceHome){
  armNearWarm();
  if(renderedParts.allServices||forceView==="services"){renderedParts.allServices=1;
   document.getElementById("allServices").innerHTML=SERVICES.map(svcCard).join("");}
- if(renderedParts.marquee){
+ if(renderedParts.marquee&&!renderedParts.marqueeBuilt){renderedParts.marqueeBuilt=1;
   var clSet=function(dupe){return CLIENTS.map(function(c){return '<div class="cl"'+(dupe?' aria-hidden="true"':"")+'><span class="cl-name">'+esc(c[1])+'</span></div>'}).join("")};
   var mqEl=document.getElementById("marquee");
   mqEl.innerHTML=clSet(false)+clSet(true)+clSet(true);}
  if(renderedParts.clientGrid||forceView==="clients"){renderedParts.clientGrid=1;
-  document.getElementById("clientGrid").innerHTML=CLIENTS.map(function(c){return '<figure class="reveal" tabindex="0"><img src="assets/'+c[0]+'-560.webp" alt="'+esc(c[5]||"")+'"'+(c[6]?' style="object-position:'+c[6]+'"':"")+' width="560" height="373" loading="lazy" decoding="async" fetchpriority="low"><figcaption><b>'+esc(c[1])+'</b><p>'+esc(c[3])+'</p>'+(c[4]?'<p class="case-role"><strong>My role and safety focus:</strong> '+esc(c[4])+'</p>':"")+'</figcaption></figure>'}).join("");}
- if(renderedParts.homeReviews){
+  document.getElementById("clientGrid").innerHTML=CLIENTS.map(function(c){return '<figure class="reveal" tabindex="0"><img src="assets/'+c[0]+'-560.webp" alt="'+esc(c[5]||(c[1]+" in Doha, Qatar"))+'"'+(c[6]?' style="object-position:'+c[6]+'"':"")+' width="560" height="373" loading="lazy" decoding="async" fetchpriority="low"><figcaption><b>'+esc(c[1])+'</b><p>'+esc(c[3])+'</p>'+(c[4]?'<p class="case-role"><strong>My role and safety focus:</strong> '+esc(c[4])+'</p>':"")+'</figcaption></figure>'}).join("");}
+ if(renderedParts.homeReviews&&!renderedParts.homeReviewsBuilt){renderedParts.homeReviewsBuilt=1;
   var hr=document.getElementById("homeReviews");
   hr.innerHTML='<aside class="rev-panel reveal" aria-label="Certification summary"><span class="rp-k">Certifications</span><div class="rp-score">6<i aria-hidden="true">✓</i></div><div class="stars" aria-label="NEBOSH and IOSH qualified">NEBOSH · IOSH</div><p>Internationally recognised qualifications, supported by current site training valid until June 2028.</p></aside>'+revCard(REVIEWS[0],true)+'<details class="more-rev"><summary>View two further certifications</summary><div class="rev-grid">'+REVIEWS.slice(1,3).map(function(r){return revCard(r)}).join("")+"</div></details>";
   bindReviews(hr);}
@@ -386,7 +388,7 @@ renderDynamic();armDeferredHome();
    hash routes use ?lang=ar. */
 var VIEWS=["home","about","services","service","clients","reviews","contact","privacy","terms","insights","insight"];
 var TITLES={home:"Augustine Muhuta | HSE and Occupational Health and Safety Officer in Doha, Qatar",about:"About Augustine Muhuta | Safety Officer in Doha, Qatar",services:"HSE Areas of Expertise | Augustine Muhuta, Qatar",clients:"Safety Officer Experience and Projects in Qatar | Augustine Muhuta",reviews:"NEBOSH, IOSH and Safety Certifications | Augustine Muhuta",contact:"Contact Augustine Muhuta | Safety Officer in Doha, Qatar",privacy:"Privacy Policy | Augustine Muhuta",terms:"Terms of Use | Augustine Muhuta",insights:"HSE Insights | Augustine Muhuta, Safety Notes from Site in Qatar",insight:"HSE Insights | Augustine Muhuta"};
-var DESCS={home:"Augustine Muhuta is an Occupational Health and Safety (HSE/OHSE) Officer and PTW Coordinator in Doha, Qatar. Safety inspections, risk assessment, permit to work, toolbox talks and incident investigation. NEBOSH IGC and IOSH Managing Safely.",about:"About Augustine Muhuta, Occupational Health and Safety Officer with SEVA Trading & Contracting W.L.L. in Doha, Qatar, with a facade, cladding and glazing trade background.",services:"HSE and occupational health and safety expertise in Qatar: safety inspections and compliance, permit-to-work coordination, risk assessment and job safety analysis, toolbox talks and inductions, work at height, lifting, excavation and high-risk operations.",clients:"Safety officer project experience in Qatar, including Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa.",reviews:"Augustine Muhuta’s NEBOSH International General Certificate, IOSH Managing Safely and current site safety training, including work at height, first aid and fire warden.",contact:"Contact Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar, through WhatsApp, email, LinkedIn or Instagram.",privacy:"The privacy policy for the Augustine Muhuta website.",terms:"The terms of use for the Augustine Muhuta website.",insights:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar: toolbox talks, permit to work and lessons from site.",insight:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar."};
+var DESCS={home:"Augustine Muhuta is an Occupational Health and Safety (HSE/OHSE) Officer and PTW Coordinator in Doha, Qatar. Safety inspections, risk assessment, permit to work, toolbox talks and incident investigation. NEBOSH IGC and IOSH Managing Safely.",about:"About Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar, with a facade, cladding and glazing trade background.",services:"HSE and occupational health and safety expertise in Qatar: safety inspections and compliance, permit-to-work coordination, risk assessment and job safety analysis, toolbox talks and inductions, work at height, lifting, excavation and high-risk operations.",clients:"Safety officer project experience in Qatar, including Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa.",reviews:"Augustine Muhuta’s NEBOSH International General Certificate, IOSH Managing Safely and current site safety training, including work at height, first aid and fire warden.",contact:"Contact Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar, through WhatsApp, email, LinkedIn, Facebook or Instagram.",privacy:"The privacy policy for the Augustine Muhuta website.",terms:"The terms of use for the Augustine Muhuta website.",insights:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar: toolbox talks, permit to work and lessons from site.",insight:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar."};
 /* per-service search intent: unique title + description per service page
    (Arabic equivalents live in the Arabic pack as seoT/seoD) */
 var SEO_SVC={
@@ -406,12 +408,12 @@ var RELATED={
 "high-risk-operations":["work-at-height","risk-assessment-jsa","permit-to-work"]};
 /* FAQ structured data mirrors the visible Questions section, per language */
 var FAQ_SEO={en:[
-["What is your current role?","Occupational Health and Safety Officer at SEVA Trading & Contracting W.L.L., Doha, since November 2025."],
+["What is your current role?","Occupational Health and Safety Officer in Doha, Qatar, since November 2025."],
 ["What kind of work do you supervise?","The full range of construction site safety: HSE inspections, risk assessment and job safety analysis, permit-to-work control, toolbox talks and inductions, incident investigation, contractor coordination, and high-risk operations including work at height, lifting, excavation, MEWP and scaffold work."],
-["What qualifications do you hold?","NEBOSH International General Certificate and IOSH Managing Safely, plus Basic Safety Officer, Work at Height, First Aid and CPR and Fire Warden training current to June 2028."],
+["What qualifications do you hold?","NEBOSH IGC and IOSH Managing Safely, plus Basic Safety Officer, Work at Height, First Aid and CPR and Fire Warden training, valid until June 2028."],
 ["Where have you worked?","Project experience in Qatar includes Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa."],
 ["What languages do you work in?","English and Swahili professionally, with working Hindi for communicating with site crews."],
-["How do I contact you?","Connect with Augustine Muhuta on WhatsApp, email, LinkedIn or Instagram."]],ar:[]};
+["How may I contact you?","Choose LinkedIn, Facebook, Instagram, WhatsApp or email on the contact page. I reply personally."]],ar:[]};
 var PATHS={home:"",about:"about/",services:"services/",clients:"clients/",reviews:"reviews/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
 /* Per-page social meta + structured data, prepared for the intended
@@ -442,13 +444,20 @@ function updateMeta(view,svc,art){
  setMeta('meta[property="og:type"]',"content",art?"article":(view==="home"||view==="about"?"profile":"website"));
  setMeta('meta[name="twitter:title"]',"content",document.title);
  setMeta('meta[name="twitter:description"]',"content",desc);
- var img="assets/hero-poster-laptop-line-1920.webp",
+ var img="assets/hero-approved2-laptop-1920.webp",
      imgAlt="Augustine Muhuta, Occupational Health and Safety Officer, Doha, Qatar";
  if(art){img="assets/"+art.img+"-1280.webp";imgAlt=art.alt}
  else if(view==="service"&&svc&&svc.img2){
   var sm=/^assets\/([a-z0-9-]+)\.jpg$/.exec(svc.img2);
   if(sm)img="assets/"+sm[1]+"-960.webp";imgAlt=svcAlt(svc)}
  setMeta('meta[property="og:image"]',"content",BASE+"/"+img);
+ var ogW=document.querySelector('meta[property="og:image:width"]'),
+     ogH=document.querySelector('meta[property="og:image:height"]');
+ if(img.indexOf("hero-approved2")>-1){
+  if(!ogW){ogW=document.createElement("meta");ogW.setAttribute("property","og:image:width");document.head.appendChild(ogW)}
+  if(!ogH){ogH=document.createElement("meta");ogH.setAttribute("property","og:image:height");document.head.appendChild(ogH)}
+  ogW.setAttribute("content","1920");ogH.setAttribute("content","1080")}
+ else{if(ogW)ogW.remove();if(ogH)ogH.remove()}
  setMeta('meta[property="og:image:alt"]',"content",imgAlt);
  setMeta('meta[name="twitter:image"]',"content",BASE+"/"+img);
  setMeta('meta[name="twitter:image:alt"]',"content",imgAlt);
@@ -601,12 +610,14 @@ function route(keepScroll,initial,restoreY){
   var segP=location.pathname.split("/").filter(Boolean);
   if(segP[0]==="ar")segP.shift();
   if(segP[0]==="services"&&segP[1])path="service/"+segP[1];
+  else if(segP[0]==="insights"&&segP[1])path="insights/"+segP[1];
   else path=segP[0]||"home";
  }
  var seg=path.split("/"),view=seg[0]||"home";
  if(view==="quote")view="contact"; /* old message-page links land on Contact */
  if(VIEWS.indexOf(view)<0)view="home";
  var art=null;
+ if(view==="insight"){view="insights";seg=["insights",seg[1]||""]}
  if(view==="insights"&&seg[1]){
   ARTICLES.forEach(function(x){if(x.slug===seg[1])art=x});
   if(art){
@@ -681,6 +692,12 @@ function route(keepScroll,initial,restoreY){
  initReveal();pageTextIn(view);armNearWarm();collectScrub();requestAnimationFrame(function(){onScrollFx(true)});
  if(veiled)routeNavySettle();
  if(window.__fpDots)window.__fpDots.hidden=view!=="home";
+ var ae=document.activeElement;
+ if(ae&&ae!==document.body&&ae.closest&&
+    (ae.closest(".view:not(.active)")||
+     (window.innerWidth<=860&&ae.closest("#mainNav")))){
+  var mainEl=document.getElementById("main");
+  if(mainEl)try{mainEl.focus({preventScroll:true})}catch(e){}}
 }
 window.addEventListener("hashchange",function(){
  rememberScroll();
@@ -1175,7 +1192,7 @@ if("IntersectionObserver" in window){
   if(!dragging||e.pointerId!==pointerId)return;
   dragging=false;pointerId=null;
   wrap.classList.remove("dragging");
-  if(cancelled){vel=0;return}
+  if(cancelled||reduced){vel=0;return}
   /* a finger that paused before lifting pushes softer, easing
      the velocity down with the pause instead of cutting it */
   var hold=performance.now()-lastT;
@@ -1732,7 +1749,7 @@ function initReveal(){
   {threshold:.35,rootMargin:"0px 0px 8% 0px"});
  brows.forEach(function(b){ioB.observe(b)});
 })();
-/* Start a Project SEVA: letters glide in from the right when the section
+/* Start a Project: letters glide in from the right when the section
    scrolls into view; resets only once fully off screen, so re-entering
    replays it and scrolling away never reverses it mid-view */
 (function(){
@@ -1765,7 +1782,7 @@ document.getElementById("skipLink").addEventListener("click",function(e){
 /* a failed photo must never sit invisible on its skeleton */
 document.addEventListener("error",function(e){
  if(e.target&&e.target.tagName==="IMG")e.target.classList.add("ld")},true);
-/* ===== SEVA cursor tracker, restored (blue/brown) =====
+/* ===== cursor tracker, restored (blue/brown) =====
    Small transparent ring + dot placed exactly at the pointer on
    each move: 1:1, no lag, no rAF easing, native pointer kept.
    Grows over interactive elements, hides over text fields and
@@ -1775,7 +1792,7 @@ document.addEventListener("error",function(e){
  var cur=document.getElementById("amCursor");
  if(!cur)return;
  var fine=window.matchMedia("(any-hover:hover) and (any-pointer:fine)");
- var shown=false,state="",mx=-100,my=-100,scrollRaf=0,moveRaf=0,lastTarget=null,hdrH=0;
+ var shown=false,state="",mx=-100,my=-100,scrollRaf=0,moveRaf=0,lastTarget=null,hdrH=0,hdrAt=0;
  function wide(){return window.innerWidth>=861||fine.matches}
  function setState(next){
   if(next===state)return;state=next;
@@ -1787,8 +1804,8 @@ document.addEventListener("error",function(e){
   /* ROOTS: tracker disappears completely over the menu/header,
      returns smoothly in page content. Small exit hysteresis so
      the boundary never flickers. */
-  if(!hdrH){var hdr=document.getElementById("siteHeader");
-   hdrH=hdr?hdr.offsetHeight:0}
+  if(!hdrH||performance.now()-hdrAt>600){var hdr=document.getElementById("siteHeader");
+   hdrH=hdr?hdr.offsetHeight:0;hdrAt=performance.now()}
   var hh=hdrH;
   if(t&&t.closest&&t.closest("#siteHeader,#mainNav"))return "menu";
   if(hh&&my<=hh+(state==="menu"?8:0))return "menu";
@@ -2002,6 +2019,7 @@ document.addEventListener("error",function(e){
   scroller.scrollTop=0;scroller.scrollLeft=0;
   img.width=dim[0];img.height=dim[1];
   img.alt="Actual certificate: "+btn.getAttribute("data-cert-title")+", Augustine Muhuta";
+  lb.setAttribute("aria-label",btn.getAttribute("data-cert-title")+" certificate");
   /* Reveal must never depend on decode() alone: on phone
      browsers that promise can stay pending for an image that
      started loading while the lightbox was display:none,
@@ -2286,12 +2304,120 @@ document.addEventListener("error",function(e){
   if(e.key==="Tab"){e.preventDefault();closeBtn.focus({preventScroll:true})}
  });
 })();
+
+/* Phone swipe navigation (ROOTS, 2026-12-28): swipe left goes to
+   the next menu item, swipe right to the previous, in menu order
+   Home, Expertise, Experience, About, Certifications, Insights,
+   Contact (detail pages count as their menu section). Built to
+   never fight scrolling or other gestures: phone widths only,
+   one finger, edge zones left to the browser back gesture, and
+   the swipe must prove itself horizontal early (a mostly-vertical
+   start cancels it, so page scroll is untouched; listeners are
+   passive and never preventDefault). Swipes starting on the
+   project strip, certificates or certificate viewer, the header,
+   the open menu, the intro, form fields, or anything that itself
+   scrolls sideways are ignored. Feedback is subtle: a short
+   haptic tick where supported and a small pill naming the page.
+   The click a swipe would otherwise fire on release is swallowed. */
+(function(){
+ var ORDER=[["home","Home"],["services","Expertise"],["clients","Experience"],
+  ["about","About"],["reviews","Certifications"],["insights","Insights"],
+  ["contact","Contact"]];
+ var pill=null,pillTimer=0,suppressClickUntil=0;
+ function showPill(text){
+  if(!pill){pill=document.createElement("div");pill.className="swipe-pill";
+   pill.setAttribute("aria-hidden","true");document.body.appendChild(pill)}
+  pill.textContent=text;
+  pill.classList.remove("on");void pill.offsetWidth;pill.classList.add("on");
+  clearTimeout(pillTimer);
+  pillTimer=setTimeout(function(){pill.classList.remove("on")},1100)}
+ function buzz(pattern){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+ function currentIndex(){
+  var v=document.body.getAttribute("data-view")||"home";
+  if(v==="service")v="services";
+  if(v==="insight")v="insights";
+  for(var i=0;i<ORDER.length;i++)if(ORDER[i][0]===v)return i;
+  return -1}
+ /* swipe guide dots: mark the current page, dim the chevron
+    toward whichever end has no page beyond it */
+ function updateGuide(){
+  var guide=document.getElementById("swipeGuide");if(!guide)return;
+  var i=currentIndex();
+  guide.style.visibility=i<0?"hidden":"";
+  guide.style.opacity=i<0?"0":"";
+  if(i<0)i=0;
+  var dots=guide.querySelectorAll(".sg-dots i");
+  for(var d=0;d<dots.length;d++)dots[d].classList.toggle("on",d===i);
+  var prev=guide.querySelector(".sg-prev"),next=guide.querySelector(".sg-next");
+  if(prev)prev.classList.toggle("sg-dim",i<=0);
+  if(next)next.classList.toggle("sg-dim",i>=ORDER.length-1)}
+ updateGuide();
+ window.addEventListener("hashchange",function(){setTimeout(updateGuide,60)});
+ if(window.MutationObserver&&document.body){
+  new MutationObserver(updateGuide).observe(document.body,
+   {attributes:true,attributeFilter:["data-view"]})}
+ function blocked(target){
+  if(!target||!target.closest)return true;
+  if(target.closest("#marqWrap,#certLightbox,.cert-view-btn,header.site,"+
+   "#amIntro,input,textarea,select,[contenteditable],[data-no-swipe]"))return true;
+  var nav=document.getElementById("mainNav");
+  if(nav&&nav.classList.contains("open"))return true;
+  var el=target;
+  while(el&&el!==document.body){
+   if(el.scrollWidth>el.clientWidth+4){
+    var ox=getComputedStyle(el).overflowX;
+    if(ox==="auto"||ox==="scroll")return true}
+   el=el.parentElement}
+  return false}
+ var sx=0,sy=0,st=0,tracking=false,cancelled=false;
+ document.addEventListener("touchstart",function(e){
+  tracking=false;cancelled=false;
+  if(window.innerWidth>860||e.touches.length!==1)return;
+  var t=e.touches[0];
+  if(t.clientX<24||t.clientX>window.innerWidth-24)return;
+  if(blocked(e.target))return;
+  if(currentIndex()<0)return;
+  sx=t.clientX;sy=t.clientY;st=performance.now();tracking=true;
+ },{passive:true});
+ document.addEventListener("touchmove",function(e){
+  if(!tracking||cancelled)return;
+  if(e.touches.length!==1){cancelled=true;return}
+  var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+  /* vertical intent first: it is a scroll, never a page swipe */
+  if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx))cancelled=true;
+ },{passive:true});
+ document.addEventListener("touchend",function(e){
+  if(!tracking||cancelled||e.changedTouches.length!==1){tracking=false;return}
+  tracking=false;
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(performance.now()-st>600)return;
+  if(Math.abs(dx)<64||Math.abs(dx)<2.2*Math.abs(dy))return;
+  var i=currentIndex();if(i<0)return;
+  var next=i+(dx<0?1:-1);
+  suppressClickUntil=performance.now()+400;
+  if(next<0||next>=ORDER.length){
+   buzz([8,50,8]);
+   showPill(ORDER[i][1]+(next<0?" · first page":" · last page"));
+   return}
+  buzz(10);
+  showPill((dx<0?"":"← ")+ORDER[next][1]+(dx<0?" →":""));
+  var href="#"+ORDER[next][0];
+  pendingNav={href:href,fresh:true,at:Date.now()};
+  routeNavyOn();
+  location.hash=href;
+ },{passive:true});
+ document.addEventListener("touchcancel",function(){tracking=false},{passive:true});
+ document.addEventListener("click",function(e){
+  if(performance.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}
+ },true);
+})();
+
 };
 (function(){var ran=false;window.__amRunMain=function(){if(ran)return;ran=true;window.__amMain()};
 var intro=document.documentElement.classList.contains("am-intro");
 if(!intro)window.__amRunMain();
 else{
- /* SEVA timing: app parse/init waits until the doors have parted
+ /* timing: app parse/init waits until the doors have parted
     and the hero has settled, so nothing competes with the intro.
     A first tap or key loads it at once. */
  var load=function(){window.__amRunMain()};
@@ -2299,3 +2425,50 @@ else{
  window.addEventListener("keydown",load,{once:true});
  setTimeout(load,window.innerWidth<=860?4350:4550);
 }})();
+
+/* CV download: a plain <a download target="_blank"> is silently
+   blocked inside sandboxed app frames, so fetch the PDF and save it
+   from a blob URL instead. If the fetch fails, open the PDF in a new
+   tab. The anchor keeps its real href + download name, so no-JS and
+   GitHub Pages still work natively. Bound immediately, not after the
+   intro, so the button works from the first tap. */
+(function(){
+ function toast(href,msgText){
+  var old=document.getElementById("cvToast");
+  if(old)old.remove();
+  var t=document.createElement("div");
+  t.id="cvToast";t.setAttribute("role","status");
+  t.style.cssText="position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;background:#14213d;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 32px)";
+  var msg=document.createElement("span");
+  msg.textContent=msgText||"CV download started.";
+  msg.style.cssText="white-space:nowrap";
+  var open=document.createElement("a");
+  open.href=href;open.target="_blank";open.rel="noopener";
+  open.textContent="Open CV instead";
+  open.style.cssText="color:#f5b04c;font-weight:700;text-decoration:underline;white-space:nowrap";
+  t.appendChild(msg);t.appendChild(open);
+  document.body.appendChild(t);
+  setTimeout(function(){if(t.parentNode)t.remove()},9000);
+ }
+ document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a.cv-download"):null;
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+  e.preventDefault();
+  var href=a.getAttribute("href");
+  var name=a.getAttribute("download")||"Augustine-Muhuta-CV.pdf";
+  fetch(href).then(function(r){
+   if(!r.ok)throw new Error(r.status);
+   return r.blob();
+  }).then(function(blob){
+   var url=URL.createObjectURL(new Blob([blob],{type:"application/pdf"}));
+   var tmp=document.createElement("a");
+   tmp.href=url;tmp.download=name;
+   document.body.appendChild(tmp);
+   tmp.click();tmp.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000);
+   toast(href);
+  }).catch(function(){
+   if(!window.open(href,"_blank","noopener"))toast(href,"Open the CV here.");
+  });
+ });
+})();
