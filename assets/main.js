@@ -331,7 +331,6 @@ function renderDynamic(forceView,forceHome){
   ar.innerHTML=REVIEWS.map(function(r){return revCard(r)}).join("");
   bindReviews(ar);}
  markLoadedImgs(document);
- if(window.__amResetQuoteBtn)window.__amResetQuoteBtn();
 }
 function ensureViewContent(view){
  if(view==="services"||view==="clients"||view==="reviews")renderDynamic(view);
@@ -381,181 +380,13 @@ function bindReviews(scope){
  });
 }
 renderDynamic();armDeferredHome();
-/* quote form (one instance, moved between contact & quote views).
-   Flow: validate + prepare a WhatsApp/email message the visitor
-   sends. A real backend must re-validate server-side, enforce the
-   honeypot, rate-limit and strip mail headers (see hosting checklist). */
-var formNode=document.getElementById("quoteTpl").content.firstElementChild.cloneNode(true);
-var sel=formNode.querySelector("#qService");
-function buildServiceOptions(keep){
- var prev=keep?sel.value:"";
- sel.innerHTML='<option value="">'+esc(t("Please select a subject…"))+'</option>'+
-  SERVICES.map(function(s){return '<option value="'+esc(s.n)+'">'+esc(svcName(s))+'</option>'}).join("")+
-  '<option value="Another matter">'+esc(t("Another matter"))+'</option>';
- if(prev)sel.value=prev;
-}
-buildServiceOptions(false);
-function mountForm(slot){document.getElementById(slot).appendChild(formNode)}
-mountForm("quoteSlot");
-function cleanVal(x,multiline){
- x=String(x||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"");
- if(!multiline)x=x.replace(/[\r\n]+/g," ");
- return x.replace(/[ \t]{2,}/g," ").trim();
-}
-/* button to progress, smoothed: on a valid submit the button itself
-   fills with navy at a steady pace, the label crossfades (never snaps
-   or shifts the layout), the check springs in, then the existing
-   WhatsApp/email choices glide up. Validation rules, wording and the
-   prepared links are unchanged; editing the form resets the button,
-   and fixing a flagged field clears its error as you type. */
-var qBtn=formNode.querySelector("#qSubmit"),
- qLabel=qBtn?qBtn.querySelector(".q-label"):null,qTimer=null,qSwapTimer=null,qBusyTimer=null;
-function swapQLabel(text){
- if(!qLabel||qLabel.textContent===text)return;
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  qLabel.textContent=text;return}
- clearTimeout(qSwapTimer);
- qLabel.classList.add("q-swap");
- qSwapTimer=setTimeout(function(){
-  qLabel.textContent=text;qLabel.classList.remove("q-swap")},150);
-}
-function resetQuoteBtn(){
- clearTimeout(qTimer);clearTimeout(qSwapTimer);clearTimeout(qBusyTimer);
- formNode.classList.remove("q-busy");if(!qBtn)return;
- qBtn.classList.remove("is-working","is-done");qBtn.disabled=false;
- qBtn.removeAttribute("aria-busy");
- if(qLabel){qLabel.classList.remove("q-swap");qLabel.style.minWidth="";
-  qLabel.textContent=t("Prepare Message")}
-}
-window.__amResetQuoteBtn=function(){
- if(qBtn&&!qBtn.classList.contains("is-working"))resetQuoteBtn();};
-formNode.addEventListener("input",function(e){
- if(qBtn&&qBtn.classList.contains("is-done"))resetQuoteBtn();
- /* clear a field's error as soon as it is fixed, not only on resubmit */
- var f=e.target&&e.target.closest?e.target.closest(".field.bad"):null;
- if(f&&fieldValid(e.target)){f.classList.remove("bad");
-  e.target.removeAttribute("aria-invalid");}
-});
-function fieldValid(el){
- var val=cleanVal(el.value,el.id==="qMsg");
- if(el.id==="qName")return val.length>1;
- if(el.id==="qPhone")return val.replace(/\D/g,"").length>=8;
- if(el.id==="qEmail")return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
- if(el.id==="qService")return !!val;
- if(el.id==="qMsg")return val.length>=10;
- return true;
-}
-formNode.addEventListener("submit",function(e){
- e.preventDefault();
- if(qBtn&&qBtn.classList.contains("is-working"))return;
- /* The hidden honeypot field must never silently swallow a real
-    submit: phone autofill can fill hidden fields, which left the
-    button doing nothing at all with no message (ROOTS, phone).
-    The prepared message still needs a human tap on WhatsApp or
-    Email, so clearing it and continuing is safe here; a real
-    backend must enforce its own spam checks server-side. */
- var hp=formNode.querySelector("#qWebsite");if(hp)hp.value="";
- var v=function(id){return cleanVal(formNode.querySelector(id).value,id==="#qMsg")};
- var checks=["#qName","#qPhone","#qEmail","#qService","#qMsg"].map(
-  function(id){return [id,fieldValid(formNode.querySelector(id))]});
- var firstBad=null;
- checks.forEach(function(c){var el=formNode.querySelector(c[0]),f=el.closest(".field");
-  f.classList.toggle("bad",!c[1]);
-  if(c[1])el.removeAttribute("aria-invalid");else el.setAttribute("aria-invalid","true");
-  if(!c[1]&&!firstBad)firstBad=el});
- if(firstBad){
-  try{firstBad.scrollIntoView({block:"center",behavior:"auto"})}catch(err){}
-  try{firstBad.focus({preventScroll:true})}catch(err){firstBad.focus()}
-  return}
- var svcLabel=sel.options[sel.selectedIndex].text;
- var text="Dear Augustine,\n\n"+v("#qMsg")+"\n\nSubject: "+svcLabel+"\nFrom: "+v("#qName")+(v("#qCompany")?" ("+v("#qCompany")+")":"")+"\nTelephone: "+v("#qPhone")+"\nEmail: "+v("#qEmail");
- formNode.querySelector("#successText").textContent="Thank you, "+v("#qName")+". Your message concerning "+svcLabel+" is ready. Please copy it and paste it into a LinkedIn message addressed to Augustine Muhuta.";
- formNode.querySelector("#sendWa").href="https://linkedin.com/in/augustine-muhuta-safetyofficer-qatar";window.__amMsgText=text;
- formNode.querySelector("#sendMail").href="#";
- /* phone handoff (ROOTS): target="_blank" is silently dropped by
-    phone webviews that do not create new windows, and a mailto that
-    only navigates an embedded frame never reaches the mail app, so
-    on phone both choices open at the top level, where WhatsApp and
-    the mail app take over. Laptop keeps its current behaviour:
-    WhatsApp in a new tab, email in place. */
- var phoneHandoff=window.matchMedia("(max-width:860px)").matches||window.matchMedia("(pointer:coarse) and (max-width:1024px)").matches;
- formNode.querySelector("#sendWa").target="_blank";
- formNode.querySelector("#sendMail").removeAttribute("target");
- var box=formNode.querySelector("#quoteSuccess");
- function showSuccess(){
-  /* smoothness (ROOTS): the panel used to appear and smooth-scroll
-     the whole page at the same time, repainting the glass form on
-     every scroll frame. Now it is placed first -- an instant scroll
-     only when its top is off-screen -- and then glides in on
-     transform/opacity alone, in its final position. */
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  box.classList.remove("q-in","q-pre");box.classList.add("show");
-  var r=box.getBoundingClientRect();
-  if(r.top<76||r.bottom>window.innerHeight-12)
-   window.scrollBy(0,r.top-84);
-  try{box.focus({preventScroll:true})}catch(err){box.focus()}
-  /* q-pre pins the panel at the entrance's first frame (invisible,
-     slightly lowered) in the same task, before any paint, so there
-     is no full-opacity flash before the curved entrance runs. It is
-     added after measuring so the scroll maths uses the resting box. */
-  if(!reduced)box.classList.add("q-pre");
-  if(reduced){formNode.classList.remove("q-busy");return}
-  /* one frame only: q-pre is already pinned at the entrance's first
-     frame in this same task, so the curve can start on the very next
-     paint -- no invisible hold, no visible-then-restart flash */
-  requestAnimationFrame(function(){
-   box.classList.remove("q-pre");box.classList.add("q-in");
-   /* one gentle pulse confirms the message is ready */
-   box.classList.remove("pulse-once");void box.offsetWidth;
-   box.classList.add("pulse-once");
-   setTimeout(function(){box.classList.remove("pulse-once")},760);
-   clearTimeout(qBusyTimer);
-   qBusyTimer=setTimeout(function(){
-    box.classList.remove("q-in");formNode.classList.remove("q-busy")},920);
-  });
- }
- if(!qBtn||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  if(qBtn){qBtn.classList.add("is-done");
-   if(qLabel)qLabel.textContent="Message ready";}
-  showSuccess();return;
- }
- /* hold the label slot at its current width so shorter status text
-    does not pull the check and arrow sideways */
- if(qLabel&&qLabel.offsetWidth)qLabel.style.minWidth=qLabel.offsetWidth+"px";
- formNode.classList.add("q-busy");
- qBtn.disabled=true;qBtn.setAttribute("aria-busy","true");
- qBtn.classList.remove("is-done");void qBtn.offsetWidth;
- qBtn.classList.add("is-working");
- swapQLabel("Preparing your message…");
- clearTimeout(qTimer);
- qTimer=setTimeout(function(){
-  qBtn.classList.remove("is-working");qBtn.classList.add("is-done");
-  qBtn.disabled=false;qBtn.removeAttribute("aria-busy");
-  swapQLabel("Message ready");
-  showSuccess();
- },900);
-});
-formNode.querySelector("#sendMail").addEventListener("click",function(e){e.preventDefault();var txt=window.__amMsgText||"";var btn=this;
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){btn.textContent="Message Copied ✓";
- btn.classList.remove("pulse-once");void btn.offsetWidth;
- btn.classList.add("pulse-once");
- setTimeout(function(){btn.classList.remove("pulse-once")},760)},function(){btn.textContent=txt})}
- else btn.textContent=txt;});
-formNode.querySelector("#againBtn").addEventListener("click",function(){
- formNode.reset();resetQuoteBtn();
- formNode.querySelector("#quoteSuccess").classList.remove("show","q-in","q-pre");
- formNode.querySelectorAll(".field.bad").forEach(function(f){f.classList.remove("bad")});
- formNode.querySelectorAll("[aria-invalid]").forEach(function(el){el.removeAttribute("aria-invalid")});
- var n=formNode.querySelector("#qName");
- try{n.scrollIntoView({block:"center",behavior:"auto"})}catch(err){}
- try{n.focus({preventScroll:true})}catch(err){n.focus()}});
 /* routing + per-page SEO metadata (title, description, canonical,
    hreflang, Open Graph) in the active language. Clean paths
    (/services/, /ar/services/...) work when hosted with an SPA fallback;
    hash routes use ?lang=ar. */
-var VIEWS=["home","about","services","service","clients","reviews","contact","quote","privacy","terms","insights","insight"];
-var TITLES={home:"Augustine Muhuta | HSE and Occupational Health and Safety Officer in Doha, Qatar",about:"About Augustine Muhuta | Safety Officer in Doha, Qatar",services:"HSE Areas of Expertise | Augustine Muhuta, Qatar",clients:"Safety Officer Experience and Projects in Qatar | Augustine Muhuta",reviews:"NEBOSH, IOSH and Safety Certifications | Augustine Muhuta",contact:"Contact Augustine Muhuta | Safety Officer in Doha, Qatar",quote:"Send a Message | Augustine Muhuta",privacy:"Privacy Policy | Augustine Muhuta",terms:"Terms of Use | Augustine Muhuta",insights:"HSE Insights | Augustine Muhuta, Safety Notes from Site in Qatar",insight:"HSE Insights | Augustine Muhuta"};
-var DESCS={home:"Augustine Muhuta is an Occupational Health and Safety (HSE/OHSE) Officer and PTW Coordinator in Doha, Qatar. Safety inspections, risk assessment, permit to work, toolbox talks and incident investigation. NEBOSH IGC and IOSH Managing Safely.",about:"About Augustine Muhuta, Occupational Health and Safety Officer with SEVA Trading & Contracting W.L.L. in Doha, Qatar, with a facade, cladding and glazing trade background.",services:"HSE and occupational health and safety expertise in Qatar: safety inspections and compliance, permit-to-work coordination, risk assessment and job safety analysis, toolbox talks and inductions, work at height, lifting, excavation and high-risk operations.",clients:"Safety officer project experience in Qatar, including Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa.",reviews:"Augustine Muhuta’s NEBOSH International General Certificate, IOSH Managing Safely and current site safety training, including work at height, first aid and fire warden.",contact:"Contact Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar, through LinkedIn, WhatsApp, email or the message form on this website.",quote:"Send Augustine Muhuta a message concerning occupational health and safety in Qatar.",privacy:"The privacy policy for the Augustine Muhuta website.",terms:"The terms of use for the Augustine Muhuta website.",insights:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar: toolbox talks, permit to work and lessons from site.",insight:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar."};
+var VIEWS=["home","about","services","service","clients","reviews","contact","privacy","terms","insights","insight"];
+var TITLES={home:"Augustine Muhuta | HSE and Occupational Health and Safety Officer in Doha, Qatar",about:"About Augustine Muhuta | Safety Officer in Doha, Qatar",services:"HSE Areas of Expertise | Augustine Muhuta, Qatar",clients:"Safety Officer Experience and Projects in Qatar | Augustine Muhuta",reviews:"NEBOSH, IOSH and Safety Certifications | Augustine Muhuta",contact:"Contact Augustine Muhuta | Safety Officer in Doha, Qatar",privacy:"Privacy Policy | Augustine Muhuta",terms:"Terms of Use | Augustine Muhuta",insights:"HSE Insights | Augustine Muhuta, Safety Notes from Site in Qatar",insight:"HSE Insights | Augustine Muhuta"};
+var DESCS={home:"Augustine Muhuta is an Occupational Health and Safety (HSE/OHSE) Officer and PTW Coordinator in Doha, Qatar. Safety inspections, risk assessment, permit to work, toolbox talks and incident investigation. NEBOSH IGC and IOSH Managing Safely.",about:"About Augustine Muhuta, Occupational Health and Safety Officer with SEVA Trading & Contracting W.L.L. in Doha, Qatar, with a facade, cladding and glazing trade background.",services:"HSE and occupational health and safety expertise in Qatar: safety inspections and compliance, permit-to-work coordination, risk assessment and job safety analysis, toolbox talks and inductions, work at height, lifting, excavation and high-risk operations.",clients:"Safety officer project experience in Qatar, including Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa.",reviews:"Augustine Muhuta’s NEBOSH International General Certificate, IOSH Managing Safely and current site safety training, including work at height, first aid and fire warden.",contact:"Contact Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar, through WhatsApp, email, LinkedIn or Instagram.",privacy:"The privacy policy for the Augustine Muhuta website.",terms:"The terms of use for the Augustine Muhuta website.",insights:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar: toolbox talks, permit to work and lessons from site.",insight:"HSE insights from Augustine Muhuta, Occupational Health and Safety Officer in Doha, Qatar."};
 /* per-service search intent: unique title + description per service page
    (Arabic equivalents live in the Arabic pack as seoT/seoD) */
 var SEO_SVC={
@@ -580,8 +411,8 @@ var FAQ_SEO={en:[
 ["What qualifications do you hold?","NEBOSH International General Certificate and IOSH Managing Safely, plus Basic Safety Officer, Work at Height, First Aid and CPR and Fire Warden training current to June 2028."],
 ["Where have you worked?","Project experience in Qatar includes Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa."],
 ["What languages do you work in?","English and Swahili professionally, with working Hindi for communicating with site crews."],
-["How do I contact you?","Connect with Augustine Muhuta on LinkedIn, or use the message form on this website."]],ar:[]};
-var PATHS={home:"",about:"about/",services:"services/",clients:"clients/",reviews:"reviews/",contact:"contact/",quote:"quote/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
+["How do I contact you?","Connect with Augustine Muhuta on WhatsApp, email, LinkedIn or Instagram."]],ar:[]};
+var PATHS={home:"",about:"about/",services:"services/",clients:"clients/",reviews:"reviews/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
 /* Per-page social meta + structured data, prepared for the intended
    domain https://augustinemuhuta.com/ (not yet confirmed purchased
@@ -663,7 +494,7 @@ var homeActive=true;
    hero but subtler, and replays on every open including back/repeat
    navigation. Transform/opacity only, fill backwards so nothing is
    left held invisible and hover transforms are untouched afterwards.
-   The home hero, the quote form and anything below the fold are left
+   The home hero and anything below the fold are left
    to their existing systems; reduced motion gets the text instantly. */
 function pageTextIn(view){
  var root=document.getElementById("view-"+view);
@@ -773,8 +604,8 @@ function route(keepScroll,initial,restoreY){
   else path=segP[0]||"home";
  }
  var seg=path.split("/"),view=seg[0]||"home";
+ if(view==="quote")view="contact"; /* old message-page links land on Contact */
  if(VIEWS.indexOf(view)<0)view="home";
- if(view==="quote")view="contact"; /* message page retired: contact page holds the choices and the form */
  var art=null;
  if(view==="insights"&&seg[1]){
   ARTICLES.forEach(function(x){if(x.slug===seg[1])art=x});
@@ -810,13 +641,11 @@ function route(keepScroll,initial,restoreY){
  updateMeta(view,svc,art);
  VIEWS.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===view)});
  document.querySelectorAll("nav.main a").forEach(function(a){
-  var on=a.getAttribute("data-nav")===view||(view==="service"&&a.getAttribute("data-nav")==="services")||(view==="quote"&&a.getAttribute("data-nav")==="contact")||(view==="insight"&&a.getAttribute("data-nav")==="insights");
+  var on=a.getAttribute("data-nav")===view||(view==="service"&&a.getAttribute("data-nav")==="services")||(view==="insight"&&a.getAttribute("data-nav")==="insights");
   if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  var navPill=document.querySelector(".nav .btn");
  if(navPill){if(view==="contact")navPill.setAttribute("aria-current","page");
   else navPill.removeAttribute("aria-current")}
- if(view==="contact")mountForm("quoteAnchor");else if(view==="quote")mountForm("quoteSlot");
- if(qs){var m=/service=([^&]+)/.exec(qs);if(m){var want=decodeURIComponent(m[1]);for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===want||sel.options[i].text===want){sel.selectedIndex=i;break}}}}
  document.body.setAttribute("data-view",view);
  document.documentElement.className=document.documentElement.className.replace(/\bv-[a-z]+\b/g,"").trim();
  document.documentElement.classList.add("v-"+view);
