@@ -189,7 +189,6 @@ function markLoadedImgs(scope){
  (scope||document).querySelectorAll(".card .ph img,.acc img")
   .forEach(function(im){if(im.complete&&im.naturalWidth)im.classList.add("ld")});
 }
-
 /* Insights: the latest article featured large on top, then a
    collapsible Topics menu (closed by default) and the list below.
    To publish, add one entry below with its category (its topic)
@@ -306,7 +305,6 @@ function renderRelated(slug){
  if(cur)others.sort(function(a,b){
   return (b.category===cur.category)-(a.category===cur.category)});
  g.innerHTML=others.slice(0,2).map(function(a){return insCard(a)}).join("");}
-
 function renderDynamic(forceView,forceHome){
  /* home cards + footer build once (and on language change). Rebuilding
     them when the marquee/reviews deferred-build landed reset the card
@@ -822,7 +820,6 @@ window.addEventListener("resize",function(){clearTimeout(fxResizeT);
 window.addEventListener("load",function(){collectScrub();onScrollFx()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){collectScrub();onScrollFx()});
 onScrollFx();
-
 /* smooth section travel: one eased glide, duration grows with distance,
    header offset built in, any wheel/touch/key input hands control back instantly */
 var glideRaf=0;
@@ -1723,7 +1720,6 @@ function initReveal(){
  }
  window.__fpDots=dots;
 })();
-
 /* footer groups: expanded on desktop, collapsed on phones */
 (function(){
  var mq=window.matchMedia("(max-width:860px)");
@@ -1731,7 +1727,6 @@ function initReveal(){
  sync();
  if(mq.addEventListener)mq.addEventListener("change",sync);
 })();
-
 /* eyebrow letter stagger (dark / full-bleed sections only) */
 (function(){
  var brows=document.querySelectorAll(".paths .eyebrow,.band .eyebrow,.cta-band .eyebrow");
@@ -2304,7 +2299,6 @@ document.addEventListener("error",function(e){
   if(e.key==="Tab"){e.preventDefault();closeBtn.focus({preventScroll:true})}
  });
 })();
-
 /* Phone swipe navigation (ROOTS, 2026-12-28): swipe left goes to
    the next menu item, swipe right to the previous, in menu order
    Home, Expertise, Experience, About, Certifications, Insights,
@@ -2413,7 +2407,6 @@ document.addEventListener("error",function(e){
   if(performance.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}
  },true);
 })();
-
 };
 (function(){var ran=false;window.__amRunMain=function(){if(ran)return;ran=true;window.__amMain()};
 var intro=document.documentElement.classList.contains("am-intro");
@@ -2427,7 +2420,6 @@ else{
  window.addEventListener("keydown",load,{once:true});
  setTimeout(load,window.innerWidth<=860?4350:4550);
 }})();
-
 /* CV download: a plain <a download target="_blank"> is silently
    blocked inside sandboxed app frames, so fetch the PDF and save it
    from a blob URL instead. If the fetch fails, open the PDF in a new
