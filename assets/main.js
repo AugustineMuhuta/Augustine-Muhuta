@@ -411,7 +411,7 @@ var FAQ_SEO={en:[
 ["What is your current role?","Occupational Health and Safety Officer in Doha, Qatar, since November 2025."],
 ["What kind of work do you supervise?","The full range of construction site safety: HSE inspections, risk assessment and job safety analysis, permit-to-work control, toolbox talks and inductions, incident investigation, contractor coordination, and high-risk operations including work at height, lifting, excavation, MEWP and scaffold work."],
 ["What qualifications do you hold?","NEBOSH IGC and IOSH Managing Safely, plus Basic Safety Officer, Work at Height, First Aid and CPR and Fire Warden training, valid until June 2028."],
-["Where have you worked?","Project experience in Qatar includes Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha, Al Reem Tower and the Emir’s private office villa."],
+["Where have you worked?","Project experience in Qatar includes facade, cladding, glazing and glass work across towers, downtown developments and private projects, including Qatar Airways Tower 3 and Tower 2, Msheireb Downtown Doha and Al Reem Tower."],
 ["What languages do you work in?","English and Swahili professionally, with working Hindi for communicating with site crews."],
 ["How may I contact you?","Choose LinkedIn, Facebook, Instagram, WhatsApp or email on the contact page. I reply personally."]],ar:[]};
 var PATHS={home:"",about:"about/",services:"services/",clients:"clients/",reviews:"reviews/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
