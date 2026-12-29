@@ -6061,3 +6061,7 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
 }
 
 .replay{display:none!important}
+
+/* back to top lower left former replay position */
+.to-top{left:12px!important;right:auto!important;bottom:18px!important;z-index:90!important}
+@media(max-width:700px){.to-top{left:12px!important;bottom:16px!important;width:46px;height:46px}}
