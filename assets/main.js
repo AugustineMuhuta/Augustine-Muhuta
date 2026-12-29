@@ -2348,6 +2348,8 @@ document.addEventListener("error",function(e){
   if(i<0)i=0;
   var dots=guide.querySelectorAll(".sg-dots i");
   for(var d=0;d<dots.length;d++)dots[d].classList.toggle("on",d===i);
+  var label=guide.querySelector(".sg-label");if(label)label.textContent=ORDER[i][1];
+  var bar=document.querySelector("#pageProgress span");if(bar)bar.style.width=((i+1)/ORDER.length*100)+"%";
   var prev=guide.querySelector(".sg-prev"),next=guide.querySelector(".sg-next");
   if(prev)prev.classList.toggle("sg-dim",i<=0);
   if(next)next.classList.toggle("sg-dim",i>=ORDER.length-1)}

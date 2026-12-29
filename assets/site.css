@@ -6051,3 +6051,11 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
  .collage .main-img:after,.collage .small-img:after,.ins-fig:after{
   display:none!important}
 }
+
+/* Innovative page indicator: brass progress line + page name pill */
+.page-progress{display:none}
+@media(max-width:860px){
+ .page-progress{display:block;position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:rgba(201,167,106,.18);pointer-events:none}
+ .page-progress span{display:block;height:100%;width:14.28%;background:linear-gradient(90deg,#8a6a35,#c9a76a,#e8cf9f);transition:width .45s ease}
+ .swipe-guide .sg-label{color:#f6ede3;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:74px;text-align:center}
+}
