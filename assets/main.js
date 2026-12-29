@@ -8,7 +8,7 @@ window.__amMain=function(){
 var SERVICES=[
 {id:"hse-supervision",n:"HSE Inspections and Supervision",img:"assets/svc-hse.jpg",img2:"assets/svc-hse2.jpg",alt:"A safety officer supervising work on a construction site",
  short:"Daily inspections and compliance monitoring across active work areas, keeping people, plant and process under control.",
- body:"Daily inspections across active work areas, principally at Qatar Airways Tower 3, with further project experience across Doha. Procedures, safe practice and PPE monitored; incidents investigated to root cause, actions closed out, reporting to QCS and ISO 45001 principles.",
+ body:"Daily inspections across active work areas, across assigned projects in Doha, including facade, cladding, glazing and glass work. Procedures, safe practice and PPE monitored; incidents investigated to root cause, actions closed out, reporting to QCS and ISO 45001 principles.",
  keys:["Daily inspections of active work areas","Hazard identification and PPE compliance monitoring","Incident, near-miss and unsafe-act investigation","Corrective and preventive actions followed through to closure","HSE reporting and compliance documentation","Contractor coordination with supervisors, engineers and subcontractors"]},
 {id:"permit-to-work",n:"Permit to Work Coordination",img:"assets/svc-ptw.jpg",img2:"assets/svc-ptw2.jpg",alt:"A permit-to-work document being reviewed on site",
  short:"Permits to work are verified, checked and tracked so that high-risk activities begin only when the appropriate controls, personnel and approvals are in place.",
