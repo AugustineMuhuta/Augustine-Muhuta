@@ -6059,3 +6059,5 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
  .page-progress span{display:block;height:100%;width:14.28%;background:linear-gradient(90deg,#8a6a35,#c9a76a,#e8cf9f);transition:width .45s ease}
  .swipe-guide .sg-label{color:#f6ede3;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:74px;text-align:center}
 }
+
+.replay{display:none!important}
