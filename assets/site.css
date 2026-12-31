@@ -6232,3 +6232,21 @@ body.route-navy,body.route-light{transition:none}
  background:linear-gradient(180deg,#ffffff 0%,#f3e9d7 100%)!important;color:#2a170a!important}
 .marq .cl .cl-name,.logo-grid figcaption{color:#2a170a!important}
 .marq .cl img,.logo-grid img{background:#fff}
+
+/* bright premium cards, strong contrast audit (ROOTS, 2026-12-31) */
+.logo-grid figure{background:linear-gradient(180deg,#ffffff 0%,#f6ede3 100%)!important}
+.logo-grid figcaption b{color:#173a56!important}
+.logo-grid figcaption p{color:#3d2c1c!important}
+.logo-grid .case-role{border-top-color:rgba(138,95,48,.35)!important}
+.logo-grid .case-role strong{color:#103d5d!important}
+.rev,.ins-card,#view-service .card,.more-rev>summary,.keylist li,.topic-list li{
+ background:linear-gradient(180deg,#ffffff 0%,#f6ede3 100%)!important;color:#2a170a!important}
+.rev h3,.ins-card h3,#view-service .card h3{color:#173a56!important}
+.rev p,.ins-card p,#view-service .card p{color:#3d2c1c!important}
+.white-head .card h3,.topic-group h3,.group-strip b{color:#ffffff!important}
+.white-head .card p,.topic-group li,.group-strip span{color:#f3ead9!important}
+#home-faq .faq-grid summary{color:#ffffff!important}
+#home-faq .faq-grid .in p{color:#f3ead9!important}
+:is(#view-contact,section.expertly-sec) .ccard h3{color:#ffffff!important}
+:is(#view-contact,section.expertly-sec) .ccard p{color:#f3ead9!important}
+.path b{color:#ffffff!important}.path .d{color:#f3ead9!important}
