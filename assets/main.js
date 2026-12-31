@@ -740,9 +740,8 @@ function collectScrub(){
  /* service-card photos are deliberately not scrubbed: a uniform crop that never
     shifts reads neater, and fewer transformed images keeps scroll smooth */
  /* On Site (.acc) photos are excluded: their transform belongs to the hover zoom */
- scrubItems=Array.prototype.slice.call(document.querySelectorAll(isPhone()?".view.active .collage .main-img img":".view.active .collage .main-img img,.view.active .detail-img img"))
-  .map(function(img){var b=docBox(img.parentElement);return b?{img:img,top:b.top,height:b.height,last:1e9}:null})
-  .filter(Boolean);
+ /* ROOTS 2026-12-31: content photos are static, no parallax scrub */
+ scrubItems=[];
  fx={max:Math.max(0,document.documentElement.scrollHeight-window.innerHeight),
   band:docBox(bandSec)};
  lastY=-1;lastP=-1;smoothY=window.scrollY;

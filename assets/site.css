@@ -6256,3 +6256,71 @@ html{scrollbar-gutter:stable}
 .wa-float,.to-top,#fpDots,.swipe-guide{transition:opacity .45s var(--ease),visibility 0s linear .45s}
 html.cert-open .wa-float,html.cert-open .to-top,html.cert-open #fpDots{
  transition:opacity .3s var(--ease),visibility 0s linear .3s}
+
+/* ===== static photos + glassy expertise photo boxes (ROOTS, 2026-12-31) =====
+   Photo compositions and expertise detail photos do not move:
+   no hover lift, tilt, zoom or parallax. Expertise photos sit in
+   the same glass box treatment as the cards: rounded frame,
+   mostly opaque vertical glass backing (no diagonal ghost band),
+   brass edge and the exact approved glow shadow on hover/focus.
+   Cards themselves keep their lift and glow unchanged. */
+.collage,.collage .main-img,.collage .small-img,
+.expertise-photo,.expertly-photo,.detail-img,.ins-fig,
+.collage .main-img img,.collage .small-img img,
+.expertise-photo img,.expertly-photo img,.detail-img img,.ins-fig img{
+ translate:none!important;rotate:none!important;scale:1!important;
+ transform:none!important;will-change:auto!important}
+.collage,.collage .main-img,.collage .small-img,
+.expertise-photo,.expertly-photo,.detail-img,.ins-fig{
+ transition:border-color .35s var(--ease),box-shadow .45s var(--ease)!important}
+.collage .main-img img,.collage .small-img img,
+.expertise-photo img,.expertly-photo img,.detail-img img,.ins-fig img{
+ transition:opacity .35s ease!important}
+.collage:hover .main-img img,.detail-img:hover img,
+.expertise-photo:hover img,.expertly-photo:hover img,
+.collage .main-img:hover img,.collage .small-img:hover img,
+.ins-fig:hover img{transform:none!important;scale:1!important;filter:none!important}
+/* expertise detail photo: glass box like the rest */
+#view-service .frame-wrap:before{display:none!important}
+#view-service .detail-img{
+ padding:12px;border-radius:20px;overflow:hidden;
+ background:linear-gradient(180deg,#ffffff 0%,#f6ede3 100%)!important;
+ border:1px solid rgba(176,141,87,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),
+  0 14px 30px rgba(58,32,16,.15),0 24px 44px rgba(176,141,87,.20);
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#view-service .detail-img img{border-radius:14px;display:block}
+#view-service .detail-img:hover,#view-service .detail-img:focus-within{
+ border-color:rgba(201,167,106,.95);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62),
+  inset 0 -1px 0 rgba(255,255,255,.14),
+  0 0 0 1px rgba(176,141,87,.88),0 3px 0 rgba(138,95,48,.45),
+  0 22px 40px rgba(0,0,0,.38),0 36px 66px rgba(176,141,87,.32)}
+/* expertise card photos: inset glass frame inside the card */
+.white-head .card .ph,#view-service .card .ph{
+ margin:12px 12px 0;border-radius:14px;
+ border:1px solid rgba(255,255,255,.35);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+#view-service .card .ph{border-color:rgba(176,141,87,.45)}
+/* home/about expertise-area photos: same glass frame, still static */
+.expertise-photo,.expertly-photo{
+ padding:12px;border-radius:20px;
+ background:linear-gradient(180deg,#ffffff 0%,#f6ede3 100%)!important;
+ border:1px solid rgba(176,141,87,.55);
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.expertise-photo img,.expertly-photo img{border-radius:14px}
+.expertise-photo:hover,.expertly-photo:hover,
+.expertise-photo:focus-within,.expertly-photo:focus-within{
+ border-color:rgba(201,167,106,.95);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62),
+  inset 0 -1px 0 rgba(255,255,255,.14),
+  0 0 0 1px rgba(176,141,87,.88),0 3px 0 rgba(138,95,48,.45),
+  0 22px 40px rgba(0,0,0,.38),0 36px 66px rgba(176,141,87,.32)}
+@media(max-width:860px){
+ #view-service .detail-img,.expertise-photo,.expertly-photo{padding:9px;border-radius:18px}
+ #view-service .detail-img img,.expertise-photo img,.expertly-photo img{border-radius:12px}
+ .white-head .card .ph,#view-service .card .ph{margin:10px 10px 0;border-radius:12px}
+}
+@media print{
+ #view-service .detail-img,.expertise-photo,.expertly-photo{box-shadow:none}
+}
