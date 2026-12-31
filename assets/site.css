@@ -6081,3 +6081,44 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
 .logo-grid .case-strip{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f6ede3}
 .logo-grid .case-strip img{height:72px;width:100%;object-fit:cover;padding:0;border-radius:0}
 .logo-grid figure:hover .case-strip img,.logo-grid figure:focus-within .case-strip img{transform:none}
+
+/* ===== fluid interactive glow shimmer, sitewide (ROOTS, 2026-12-31) =====
+   Same living glow he liked on Expertise cards, now following the
+   cursor across every card family. A soft blue/brass light pools
+   under the pointer and the edge brightens; opacity-only fade,
+   pointer-events none, so layout and locked intro/hero are untouched. */
+@property --gx{syntax:"<length-percentage>";inherits:false;initial-value:50%}
+@property --gy{syntax:"<length-percentage>";inherits:false;initial-value:50%}
+.svc-grid .card,#view-service .card,.logo-grid figure,.rev,.ins-card,
+.ccard,.path,.group-strip>div,.topic-group,.faq-grid details,
+.social-link,.keylist li{position:relative}
+.glow-shimmer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+ pointer-events:none;z-index:4;opacity:0;transition:opacity .5s var(--glide,ease);
+ background:
+  radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),
+   rgba(143,185,226,.34),rgba(47,110,163,.16) 38%,transparent 68%),
+  radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),
+   rgba(232,207,159,.30),transparent 62%);
+ box-shadow:inset 0 0 0 1.5px rgba(201,167,106,.75),
+  inset 0 0 44px rgba(176,141,87,.26)}
+@media(hover:hover) and (pointer:fine){
+ .svc-grid .card:hover>.glow-shimmer,#view-service .card:hover>.glow-shimmer,
+ .logo-grid figure:hover>.glow-shimmer,.rev:hover>.glow-shimmer,
+ .ins-card:hover>.glow-shimmer,.ccard:hover>.glow-shimmer,
+ .path:hover>.glow-shimmer,.group-strip>div:hover>.glow-shimmer,
+ .topic-group:hover>.glow-shimmer,.faq-grid details:hover>.glow-shimmer,
+ .social-link:hover>.glow-shimmer,.keylist li:hover>.glow-shimmer{opacity:1}}
+.svc-grid .card:focus-within>.glow-shimmer,#view-service .card:focus-within>.glow-shimmer,
+.logo-grid figure:focus-within>.glow-shimmer,.rev:focus-within>.glow-shimmer,
+.ins-card:focus-visible>.glow-shimmer,.ccard:focus-within>.glow-shimmer,
+.path:focus-visible>.glow-shimmer,.faq-grid details:focus-within>.glow-shimmer,
+.social-link:focus-visible>.glow-shimmer{opacity:1}
+@media(hover:none){
+ .svc-grid .card:active>.glow-shimmer,.logo-grid figure:active>.glow-shimmer,
+ .rev:active>.glow-shimmer,.ins-card:active>.glow-shimmer,
+ .ccard:active>.glow-shimmer,.path:active>.glow-shimmer,
+ .social-link:active>.glow-shimmer{opacity:.85}}
+.svc-grid .card{cursor:pointer}
+.svc-grid .card:focus-visible{outline:2px solid var(--blue-mid,#2f6ea3);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.glow-shimmer{transition:none}}
+@media print{.glow-shimmer{display:none!important}}
