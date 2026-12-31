@@ -6221,3 +6221,7 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
 @media(max-width:860px){.view.page-in .t-in{animation-duration:.5s}
  .view.page-in h1.t-in{animation-duration:.6s}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
+
+/* consistent transition ground: light pages stay bone, no dark flash */
+body.route-light{background:var(--bone)}
+body.route-navy,body.route-light{transition:none}

@@ -555,18 +555,20 @@ function pageTextIn(view){
    re-renders never trigger it; a safety timer restores the ground
    even if a tap somehow never becomes a route change. */
 var routeNavyTimer=null;
-function routeNavyOn(){
- document.body.classList.add("route-navy");
+function routeNavyOn(dest){
+ var light=dest&&dest!=="home";
+ document.body.classList.toggle("route-light",!!light);
+ document.body.classList.toggle("route-navy",!light);
  clearTimeout(routeNavyTimer);
  routeNavyTimer=setTimeout(routeNavyOff,1600);
  return true}
 function routeNavyOff(){
  clearTimeout(routeNavyTimer);
- document.body.classList.remove("route-navy")}
+ document.body.classList.remove("route-navy","route-light")}
 function routeNavySettle(){
  /* restore after the existing view fade: .45s phone, .65s laptop */
  clearTimeout(routeNavyTimer);
- routeNavyTimer=setTimeout(routeNavyOff,window.innerWidth<=860?520:720)}
+ routeNavyTimer=setTimeout(routeNavyOff,320)}
 /* tap on any page link (menu, buttons, cards, footer): navy ground
    + menu close land in the tap's own frame. Same-page and in-page
    glide links keep their own behaviour. */
@@ -590,7 +592,7 @@ document.addEventListener("click",function(e){
  pendingNav={href:href,
   fresh:!(a.closest(".crumb")||a.closest(".ins-end-btns")),at:Date.now()};
  rememberScroll();
- if(routeNavyOn()){
+ if(routeNavyOn(v)){
   /* keep the approved origin-aware shrink: the white panel glides
      back into the burger while the new page paints beneath,
      instead of vanishing in one frame */
@@ -601,7 +603,7 @@ document.addEventListener("click",function(e){
   var b=document.getElementById("burger");
   if(b)b.setAttribute("aria-expanded","false")}},true);
 function route(keepScroll,initial,restoreY){
- var veiled=(!initial&&!keepScroll)?routeNavyOn():false;
+ var veiled=(!initial&&!keepScroll)?routeNavyOn((location.hash||"").slice(1).split("/")[0]||"home"):false;
  var h=(location.hash||"").slice(1),parts=h.split("?"),path=parts[0],qs=parts[1]||"";
  if(!path){
   /* hosted clean URL, e.g. /ar/services/cladding-work/ */
