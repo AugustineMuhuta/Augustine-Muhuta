@@ -21,7 +21,7 @@ var SERVICES=[
 {id:"toolbox-talks",n:"Toolbox Talks and Safety Inductions",img:"assets/svc-toolbox.jpg",img2:"assets/svc-toolbox2.jpg",alt:"A supervisor leading a toolbox talk with a site crew",
  short:"Faces tell me whether a message landed. A signature alone never has.",
  body:"Gathering the crew is the easy part; making the next hour safer is the real work. We talk through the task ahead, where it can bite, what controls stand between people and harm, and exactly what happens if something goes wrong. Questions are welcome, disagreement is useful, and understanding gets tested in conversation rather than assumed from nodding heads. New starters, subcontractors and visitors hear site rules, emergency arrangements and the standard expected from day one during induction. Attendance records are kept properly, of course, yet the measure that matters walks away with the crew: alert, informed, watching out for each other.",
- keys:["Morning briefings shaped around the day's riskiest tasks", "Inductions for new starters, subcontractors and visitors", "Emergency actions explained in words people remember", "English, Swahili and working Hindi used on site", "Understanding tested through questions and conversation", "Attendance and briefing records kept ready to prove"]},
+ keys:["Morning briefings shaped around the day's riskiest tasks", "Inductions for new starters, subcontractors and visitors", "Emergency actions explained in words people remember", "English and communicable Hindi used on site", "Understanding tested through questions and conversation", "Attendance and briefing records kept ready to prove"]},
 {id:"work-at-height",n:"Work at Height and Access Equipment",img:"assets/real-night-facade.jpg",img2:"assets/real-night-facade.jpg",alt:"Boom lift working at height against an illuminated facade at night",
  short:"Gravity is patient and unforgiving. Respect for height has to be built into every shift.",
  body:"I learned this trade from the tools, replacing glass and applying silicone from building maintenance units and manlifts, working alongside a certified operator under my Work at Height training. That memory stays with me whenever a crew prepares to go up. Harnesses, lanyards and anchor points are examined, scaffold condition and tagging are questioned, and rescue arrangements must be real, rehearsed and reachable, never decorative paperwork. Boom lifts, scissor lifts and other MEWPs stay under watch while they operate; cradle, BMU and manlift work is supervised, rope access teams are coordinated, and people below are protected by exclusion zones. Weather, loose tools, a missing control: any of these can stop the job. No safe system, no work.",
@@ -65,7 +65,7 @@ var CARD_TXT={
 "hse-supervision":"Out on the workface every day, I compare real practice with the agreed plan, put faults right with the crew, and chase every action until it closes.",
 "permit-to-work":"Permits pass through my hands only when people, isolations, access and rescue arrangements match the task waiting outside the office.",
 "risk-assessment-jsa":"Give me the real sequence of a task and I will turn it into a plain-language analysis the crew can actually follow.",
-"toolbox-talks":"English, Swahili and working Hindi help me land the message, because a warning nobody understands protects nobody.",
+"toolbox-talks":"English and communicable Hindi help me land the message, because a warning nobody understands protects nobody.",
 "work-at-height":"Harnesses, anchors, scaffolds, manlifts and rescue plans all get my attention, because gravity gives very little warning.",
 "high-risk-operations":"Suspended panels, open excavations and fire risk demand calm planning, clear zones and a supervisor who stays present."};
 var CARD_POS={
@@ -410,7 +410,7 @@ var FAQ_SEO={en:[
 ["What kind of work do you supervise?","High-risk construction and maintenance work, with particular depth in facade, cladding, glazing and glass replacement. My routine covers work at height, lifting operations, excavation, MEWP and scaffold safety, fire safety and emergency preparedness."],
 ["What qualifications do you hold?","NEBOSH International General Certificate and IOSH Managing Safely, with additional training as a safety officer, in work at height, first aid and CPR, and fire warden duties. The site training certificates are valid until June 2028."],
 ["Where have you worked?","Photographed project work in Qatar includes Qatar Airways Tower 3, Al Shamoukh Tower, QIB Towers and QIB Bank Street, alongside further assigned projects across Doha that are described in my CV."],
-["What languages do you work in?","English and Swahili professionally, and working Hindi when briefing site crews."],
+["What languages do you work in?","English professionally, and communicable Hindi when briefing site crews."],
 ["How may I contact you?","Through LinkedIn, WhatsApp, email, Facebook or Instagram on the contact page. I reply personally."]],ar:[]};
 var PATHS={home:"",about:"about/",services:"expertise/",clients:"experience/",reviews:"certifications/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
