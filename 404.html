@@ -5,7 +5,10 @@
 <meta name="robots" content="noindex">
 <script>
 (function(){var p=location.pathname.split("/").filter(Boolean),h="home";
-if(p[0]==="services"&&p[1])h="service/"+p[1];
+if((p[0]==="expertise"||p[0]==="services")&&p[1])h="expertise/"+p[1];
+else if(p[0]==="experience"||p[0]==="clients")h="experience";
+else if(p[0]==="certifications"||p[0]==="reviews")h="certifications";
+else if(p[0]==="services")h="expertise";
 else if(p[0]==="insights"&&p[1])h="insights/"+p[1];
 else if(["about","services","clients","reviews","contact","privacy","terms","insights"].indexOf(p[0])>=0)h=p[0];
 location.replace("/#"+h);})();

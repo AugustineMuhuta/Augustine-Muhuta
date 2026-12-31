@@ -93,7 +93,7 @@ function setDetailImg(im,svc){
  if(im.complete&&im.naturalWidth)im.classList.add("ld");
  else if(im.decode)im.decode().then(function(){im.classList.add("ld")}).catch(function(){});
 }
-function svcCard(s,i){var media=s.img?cardMedia(s):'<span class="mep-panel" role="img" aria-label="'+esc(svcAlt(s))+'"><b>MEP</b><span>'+esc(t("Mechanical \u00b7 Electrical \u00b7 Plumbing"))+'</span></span>';return '<article class="card reveal"><div class="ph">'+media+'</div><div class="bd"><div class="card-top"><span class="num">'+pad(i+1)+'</span><span class="card-rule" aria-hidden="true"></span></div><h3>'+esc(svcName(s))+'</h3><p>'+esc(svcCardTxt(s))+'</p><a class="more" href="#service/'+s.id+'">'+esc(t("View Area of Expertise"))+'<span class="sr-only"> — '+esc(svcName(s))+(isAr()?" في قطر":" in Qatar")+'</span> <span class="arr" aria-hidden="true">\u2192</span></a></div></article>'}
+function svcCard(s,i){var media=s.img?cardMedia(s):'<span class="mep-panel" role="img" aria-label="'+esc(svcAlt(s))+'"><b>MEP</b><span>'+esc(t("Mechanical \u00b7 Electrical \u00b7 Plumbing"))+'</span></span>';return '<article class="card reveal"><div class="ph">'+media+'</div><div class="bd"><div class="card-top"><span class="num">'+pad(i+1)+'</span><span class="card-rule" aria-hidden="true"></span></div><h3>'+esc(svcName(s))+'</h3><p>'+esc(svcCardTxt(s))+'</p><a class="more" href="#expertise/'+s.id+'">'+esc(t("View Area of Expertise"))+'<span class="sr-only"> — '+esc(svcName(s))+(isAr()?" في قطر":" in Qatar")+'</span> <span class="arr" aria-hidden="true">\u2192</span></a></div></article>'}
 /* What We Do photos: they used to be lazy + low priority, so the download
    only started when the section scrolled into view and the cards sat on
    the skeleton. Now the three home card photos are warmed (eager +
@@ -312,7 +312,7 @@ function renderDynamic(forceView,forceHome){
  if(!renderedParts.home||forceHome){renderedParts.home=1;
   document.getElementById("homeServices").innerHTML=SERVICES.slice(0,3).map(svcCard).join("");
   scheduleHomeCardWarm();
-  document.getElementById("footServices").innerHTML=SERVICES.map(function(s){return '<li><a href="#service/'+s.id+'">'+esc(svcName(s))+'</a></li>'}).join("");renderInsights();}
+  document.getElementById("footServices").innerHTML=SERVICES.map(function(s){return '<li><a href="#expertise/'+s.id+'">'+esc(svcName(s))+'</a></li>'}).join("");renderInsights();}
  armNearWarm();
  if(renderedParts.allServices||forceView==="services"){renderedParts.allServices=1;
   document.getElementById("allServices").innerHTML=SERVICES.map(svcCard).join("");}
@@ -412,7 +412,7 @@ var FAQ_SEO={en:[
 ["Where have you worked?","Photographed project work in Qatar includes Qatar Airways Tower 3, Al Shamoukh Tower, QIB Towers and QIB Bank Street, alongside further assigned projects across Doha that are described in my CV."],
 ["What languages do you work in?","English and Swahili professionally, and working Hindi when briefing site crews."],
 ["How may I contact you?","Through LinkedIn, WhatsApp, email, Facebook or Instagram on the contact page. I reply personally."]],ar:[]};
-var PATHS={home:"",about:"about/",services:"services/",clients:"clients/",reviews:"reviews/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
+var PATHS={home:"",about:"about/",services:"expertise/",clients:"experience/",reviews:"certifications/",contact:"contact/",privacy:"privacy/",terms:"terms/",insights:"insights/",insight:"insights/"};
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
 /* Per-page social meta + structured data, prepared for the intended
    domain https://augustinemuhuta.com/ (not yet confirmed purchased
@@ -429,8 +429,8 @@ function updateMeta(view,svc,art){
  var BASE="https://augustinemuhuta.com";
  var path=art?"/insights/"+art.slug+"/"
   :view==="home"?"/"
-  :view==="service"&&svc?"/services/"+svc.id+"/"
-  :"/"+view+"/";
+  :view==="service"&&svc?"/expertise/"+svc.id+"/"
+  :"/"+(PATHS[view]||view+"/");
  var pageUrl=BASE+path;
  var canon=document.getElementById("canonicalLink");
  if(canon)canon.setAttribute("href",pageUrl);
@@ -586,7 +586,7 @@ document.addEventListener("click",function(e){
  var href=a.getAttribute("href");
  if(!href||href===(location.hash||"#home"))return;
  var v=href.slice(1).split("?")[0].split("/")[0];
- if(VIEWS.indexOf(v)<0)return;
+ if(["expertise","experience","certifications"].indexOf(v)<0&&VIEWS.indexOf(v)<0)return;
  pendingNav={href:href,
   fresh:!(a.closest(".crumb")||a.closest(".ins-end-btns")),at:Date.now()};
  rememberScroll();
@@ -607,11 +607,18 @@ function route(keepScroll,initial,restoreY){
   /* hosted clean URL, e.g. /ar/services/cladding-work/ */
   var segP=location.pathname.split("/").filter(Boolean);
   if(segP[0]==="ar")segP.shift();
-  if(segP[0]==="services"&&segP[1])path="service/"+segP[1];
+  if((segP[0]==="expertise"||segP[0]==="services")&&segP[1])path="service/"+segP[1];
   else if(segP[0]==="insights"&&segP[1])path="insights/"+segP[1];
   else path=segP[0]||"home";
  }
  var seg=path.split("/"),view=seg[0]||"home";
+ /* renamed routes (ROOTS): hashes match page names; old hashes alias */
+ var ALIAS={expertise:"services",experience:"clients",certifications:"reviews"};
+ var OLDHASH={services:"expertise",clients:"experience",reviews:"certifications",service:"expertise"};
+ if(ALIAS[view]){view=seg[1]&&view==="expertise"?"service":ALIAS[view]}
+ else if(OLDHASH[view]&&location.hash){
+  try{history.replaceState(null,"","#"+OLDHASH[view]+(seg[1]?"/"+seg[1]:"")+(qs?"?"+qs:""))}catch(e){}
+  if(view==="service"){}else view=ALIAS[OLDHASH[view]]}
  if(view==="quote")view="contact"; /* old message-page links land on Contact */
  if(VIEWS.indexOf(view)<0)view="home";
  var art=null;
@@ -638,7 +645,7 @@ function route(keepScroll,initial,restoreY){
    document.getElementById("svcBody").textContent=svcBody(svc);
    document.getElementById("svcMeta").innerHTML="<div><span>"+esc(t("Area of Expertise"))+"</span><b>"+pad(SERVICES.indexOf(svc)+1)+"</b></div><div><span>"+esc(t("Location"))+"</span><b>"+esc(t("Doha and across Qatar"))+"</b></div><div><span>"+esc(t("Enquiries"))+"</span><b>"+esc(t("Contact"))+"</b></div>";
    var panel=document.getElementById("svcPanel"),im=document.getElementById("svcImg");
-   if(!im){im=document.createElement("img");im.id="svcImg";im.alt="Site safety work in Qatar";im.width=1000;im.height=563;im.decoding="async";
+   if(!im){im=document.createElement("img");im.id="svcImg";im.alt="Site safety work in Qatar";im.width=1000;im.height=563;im.decoding="async";im.loading="eager";im.fetchPriority="high";
     im.onload=function(){im.classList.add("ld")};im.onerror=function(){im.classList.add("ld")};
     panel.parentNode.insertBefore(im,panel)}
    if(svc.img2){im.style.display="";panel.hidden=true;setDetailImg(im,svc);im.alt=svcAlt(svc);document.getElementById("svcPhotoNote").textContent=""}else{im.style.display="none";panel.hidden=false;document.getElementById("svcPhotoNote").textContent=""}
@@ -651,7 +658,7 @@ function route(keepScroll,initial,restoreY){
  if(!initial)document.documentElement.classList.remove("first-load");
  VIEWS.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===view)});
  document.querySelectorAll("nav.main a").forEach(function(a){
-  var on=a.getAttribute("data-nav")===view||(view==="service"&&a.getAttribute("data-nav")==="services")||(view==="insight"&&a.getAttribute("data-nav")==="insights");
+  var on=a.getAttribute("data-nav")==={services:"expertise",clients:"experience",reviews:"certifications"}[view]||a.getAttribute("data-nav")===view||(view==="service"&&a.getAttribute("data-nav")==="expertise")||(view==="insight"&&a.getAttribute("data-nav")==="insights");
   if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  var navPill=document.querySelector(".nav .btn");
  if(navPill){if(view==="contact")navPill.setAttribute("aria-current","page");
@@ -1942,7 +1949,7 @@ document.addEventListener("error",function(e){
    return;
   }
   im=new Image();warmed[slug]=im;
-  im.decoding="async";
+  im.decoding="async";im.loading="eager";im.fetchPriority="high";
   try{im.fetchPriority=urgent?"high":"low"}catch(e){}
   if(done){
    im.addEventListener("load",done,{once:true});
@@ -2400,7 +2407,7 @@ document.addEventListener("error",function(e){
    return}
   buzz(10);
   showPill((dx<0?"":"← ")+ORDER[next][1]+(dx<0?" →":""));
-  var href="#"+ORDER[next][0];
+  var href="#"+({services:"expertise",clients:"experience",reviews:"certifications"}[ORDER[next][0]]||ORDER[next][0]);
   pendingNav={href:href,fresh:true,at:Date.now()};
   routeNavyOn();
   location.hash=href;
@@ -2502,3 +2509,11 @@ else{
   if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(card);}
  });
 })();
+
+/* preload expertise detail image on intent (hover/touch) so detail opens instant */
+document.addEventListener("pointerdown",function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="#expertise/"]');if(!a)return;
+ var id=a.getAttribute("href").split("/")[1];
+ SERVICES.forEach(function(x){if(x.id===id&&x.img2){
+  var m=/^assets\/([a-z0-9-]+)\.jpg$/.exec(x.img2);if(!m)return;
+  var im=new Image();im.src="assets/"+m[1]+"-960.webp"}})},true);

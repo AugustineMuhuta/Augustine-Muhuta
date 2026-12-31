@@ -6211,3 +6211,13 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
  .rev,#view-service .card,.more-rev>summary,.ins-card{
   background:linear-gradient(180deg,#ffffff 0%,#f7f1e6 100%)!important}
 }
+
+
+/* instant route switch (ROOTS, 2026-12-31): shorter fade, quicker text */
+.view.active{animation:viewInFast .28s var(--ease)}
+@keyframes viewInFast{from{opacity:.82;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view.page-in .t-in{animation-duration:.55s;animation-delay:calc(var(--ti,0)*30ms)}
+.view.page-in h1.t-in{animation-duration:.65s}
+@media(max-width:860px){.view.page-in .t-in{animation-duration:.5s}
+ .view.page-in h1.t-in{animation-duration:.6s}}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}}
