@@ -6183,3 +6183,31 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
   translate:none;rotate:none;box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* ===== ghost box fix, all cards (ROOTS, 2026-12-31) =====
+   Translucent diagonal glass gradients over coloured section glows
+   read as faint ghost rectangles. Cards are now mostly opaque with
+   a gentle vertical tone only, no diagonal band, no backdrop
+   saturation. Exact glow border, lift, shadow and timing kept. */
+.white-head .card,#home-faq .faq-grid details,
+:is(#view-contact,section.expertly-sec) .ccard,form.quote,
+.marq .cl,.logo-grid figure,.group-strip>div,.topic-group,.path{
+ background:linear-gradient(180deg,#45301b 0%,#38250f 55%,#2e1d0c 100%)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.white-head .card .bd,.card .bd{background:none!important}
+.white-head .card .ph:after,.card .ph:after{background:none!important}
+.rev,#view-service .card,.more-rev>summary,.ins-card,.ccard,
+.keylist li,.topic-list li{
+ background:linear-gradient(180deg,#ffffff 0%,#f7f1e6 100%)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.social-link{
+ background:linear-gradient(180deg,#4a331d,#38250f)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(max-width:860px){
+ .white-head .card,#home-faq .faq-grid details,
+ :is(#view-contact,section.expertly-sec) .ccard,
+ .marq .cl,.logo-grid figure,.group-strip>div,.topic-group,.path{
+  background:linear-gradient(180deg,#45301b 0%,#38250f 55%,#2e1d0c 100%)!important}
+ .rev,#view-service .card,.more-rev>summary,.ins-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f7f1e6 100%)!important}
+}
