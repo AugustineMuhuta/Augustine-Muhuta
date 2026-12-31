@@ -648,6 +648,7 @@ function route(keepScroll,initial,restoreY){
   }
  }
  updateMeta(view,svc,art);
+ if(!initial)document.documentElement.classList.remove("first-load");
  VIEWS.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===view)});
  document.querySelectorAll("nav.main a").forEach(function(a){
   var on=a.getAttribute("data-nav")===view||(view==="service"&&a.getAttribute("data-nav")==="services")||(view==="insight"&&a.getAttribute("data-nav")==="insights");
@@ -1760,9 +1761,7 @@ function initReveal(){
  })},{threshold:[0,0.32]});
  ioCta.observe(band);
 })();
-route(false,true);
-requestAnimationFrame(function(){requestAnimationFrame(function(){
- document.documentElement.classList.remove("first-load")})});
+route(false,true); /* first-load cleared on first navigation in route(), so viewIn never restarts on the initial view */
 setTimeout(function(){document.querySelectorAll(".reveal.pre").forEach(function(el){el.classList.add("in")})},3200);
 /* remember scroll per page for a stable refresh (session only) */
 (function(){var saveT=0,lastSave=0;
