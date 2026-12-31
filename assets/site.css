@@ -6225,3 +6225,10 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
 /* consistent transition ground: light pages stay bone, no dark flash */
 body.route-light{background:var(--bone)}
 body.route-navy,body.route-light{transition:none}
+
+/* bright project tiles restore (ROOTS, 2026-12-31): marquee/project
+   name tiles stay bright premium, no dull brown, no ghost band */
+.marq .cl,.logo-grid figure{
+ background:linear-gradient(180deg,#ffffff 0%,#f3e9d7 100%)!important;color:#2a170a!important}
+.marq .cl .cl-name,.logo-grid figcaption{color:#2a170a!important}
+.marq .cl img,.logo-grid img{background:#fff}
