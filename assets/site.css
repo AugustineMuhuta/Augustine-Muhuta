@@ -6065,3 +6065,19 @@ html.cert-open .replay{opacity:0;visibility:hidden;pointer-events:none}
 /* back to top lower left former replay position */
 .to-top{left:12px!important;right:auto!important;bottom:18px!important;z-index:90!important}
 @media(max-width:700px){.to-top{left:12px!important;bottom:16px!important;width:46px;height:46px}}
+
+
+/* project cards without an exact-site photo: typographic panel, no stand-in image */
+.logo-grid .case-type{height:185px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 26px;
+ background:linear-gradient(155deg,#173a56 0%,#103d5d 55%,#4a2c17 135%);color:#f6ede3;overflow:hidden;position:relative}
+.logo-grid .case-type:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(246,237,227,.05) 44px 45px);pointer-events:none}
+.logo-grid .case-type-k{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e8cf9f}
+.logo-grid .case-type-rule{display:block;width:52px;height:2px;background:#b08d57}
+.logo-grid .case-type-n{font-family:Cinzel,Archivo,sans-serif;font-weight:700;font-size:1.45rem;line-height:1.18;color:#fff}
+.logo-grid figure.case-text:hover .case-type,.logo-grid figure.case-text:focus-within .case-type{filter:brightness(1.06)}
+@media(prefers-reduced-motion:reduce){.logo-grid .case-type{transition:none}}
+
+/* exact-site photo strip under the main card photo */
+.logo-grid .case-strip{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f6ede3}
+.logo-grid .case-strip img{height:72px;width:100%;object-fit:cover;padding:0;border-radius:0}
+.logo-grid figure:hover .case-strip img,.logo-grid figure:focus-within .case-strip img{transform:none}
