@@ -6250,3 +6250,9 @@ body.route-navy,body.route-light{transition:none}
 :is(#view-contact,section.expertly-sec) .ccard h3{color:#ffffff!important}
 :is(#view-contact,section.expertly-sec) .ccard p{color:#f3ead9!important}
 .path b{color:#ffffff!important}.path .d{color:#f3ead9!important}
+
+/* certificate close: no hard jump (ROOTS, 2026-12-31) */
+html{scrollbar-gutter:stable}
+.wa-float,.to-top,#fpDots,.swipe-guide{transition:opacity .45s var(--ease),visibility 0s linear .45s}
+html.cert-open .wa-float,html.cert-open .to-top,html.cert-open #fpDots{
+ transition:opacity .3s var(--ease),visibility 0s linear .3s}
