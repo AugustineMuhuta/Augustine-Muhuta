@@ -199,6 +199,12 @@ function markLoadedImgs(scope){
    all follow automatically from that entry. A new topic appears
    in the menu by itself. Nothing is filed or sorted by hand. */
 var ARTICLES=[
+{slug:"a-deadline-is-not-a-safety-control",title:"A deadline is not a safety control",
+ category:"Safety Culture",published:"2027-01-01",read:"2 min read",
+ img:"ins-deadline",alt:"Safety officer in a green helmet briefing a crew beside a glass panel inside a barricaded area on a Doha construction site",
+ lede:"The pressure rarely arrives as an order to be unsafe. It arrives as a question.",
+ ex:"Deadline pressure arrives as small questions that ask the crew to carry a risk planning should have carried. Time pressure does not change the hazard.",
+ desc:"A deadline is not a safety control. Augustine Muhuta on deadline pressure, permits, exclusion zones and protecting both the programme and the people in Qatar."},
 {slug:"toolbox-talk-not-a-signature-exercise",title:"A toolbox talk is not a signature exercise",
  category:"Toolbox Talks",published:"2026-12-24",read:"3 min read",
  img:"real-night-toolbox",alt:"Augustine Muhuta in a green helmet leading a night toolbox talk with his site team",
